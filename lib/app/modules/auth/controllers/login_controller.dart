@@ -35,6 +35,7 @@ class LoginController extends GetxController {
     if (next is String) {
       Get.offNamed(next);
     } else {
+      Get.closeAllSnackbars();
       Get.back(result: true);
     }
     showMessage('Berhasil', 'Selamat datang di LimStore');

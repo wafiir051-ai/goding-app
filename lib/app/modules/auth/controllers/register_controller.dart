@@ -20,6 +20,7 @@ class RegisterController extends GetxController {
     isLoading.value = true;
     try {
       await AuthService.to.register(emailController.text, passwordController.text);
+      Get.closeAllSnackbars();
       Get.back(result: true);
     } catch (e) {
       showMessage('Gagal Daftar', AuthService.errorMessage(e), error: true);

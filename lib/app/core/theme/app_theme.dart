@@ -10,7 +10,10 @@ class AppTheme {
   static ThemeData get dark => _build(Brightness.dark, const Color(0xFF0B0D12), const Color(0xFF151922));
 
   static ThemeData _build(Brightness brightness, Color background, Color surface) {
-    final scheme = ColorScheme.fromSeed(seedColor: blue, brightness: brightness).copyWith(surface: background);
+    final scheme = ColorScheme.fromSeed(
+      seedColor: blue,
+      brightness: brightness,
+    ).copyWith(surface: background);
     return ThemeData(
       colorScheme: scheme,
       scaffoldBackgroundColor: background,

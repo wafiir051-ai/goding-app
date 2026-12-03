@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../../../routes/app_routes.dart';
 import '../controllers/home_controller.dart';
 import 'meal_card.dart';
 
@@ -10,7 +11,16 @@ class HomeView extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('LimStore')),
+    appBar: AppBar(
+      title: const Text('LimStore'),
+      actions: [
+        IconButton(
+          tooltip: 'Catatan tersimpan',
+          onPressed: () => Get.toNamed(Routes.saved),
+          icon: const Icon(Icons.bookmarks_outlined),
+        ),
+      ],
+    ),
     body: Column(
       children: [
         Padding(
@@ -49,7 +59,10 @@ class HomeView extends GetView<HomeController> {
       child: ListView.builder(
         padding: const EdgeInsets.all(12),
         itemCount: controller.meals.length,
-        itemBuilder: (_, index) => MealCard(meal: controller.meals[index], onTap: () {}),
+        itemBuilder: (_, index) => MealCard(
+          meal: controller.meals[index],
+          onTap: () => Get.toNamed(Routes.detail, arguments: controller.meals[index]),
+        ),
       ),
     );
   }
