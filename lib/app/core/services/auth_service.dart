@@ -76,7 +76,7 @@ class AuthService extends GetxService {
       'user-disabled' => 'Akun ini telah dinonaktifkan.'.t,
       'too-many-requests' => 'Terlalu banyak percobaan. Coba lagi nanti.'.t,
       'network-request-failed' => 'Koneksi internet bermasalah.'.t,
-      _ => 'Terjadi kesalahan. Silakan coba lagi.'.t,
+      _ => '${'Terjadi kesalahan. Silakan coba lagi.'.t}${code.isEmpty ? '' : ' ($code)'}',
     };
   }
 }

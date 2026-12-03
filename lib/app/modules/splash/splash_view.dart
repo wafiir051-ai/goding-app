@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../core/services/auth_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../routes/app_routes.dart';
 
@@ -30,7 +31,12 @@ class _SplashViewState extends State<SplashView> with SingleTickerProviderStateM
     if (MediaQuery.disableAnimationsOf(context)) _controller.duration = const Duration(milliseconds: 1);
     _controller.forward().whenComplete(() async {
       await Future<void>.delayed(const Duration(milliseconds: 900));
-      if (mounted) Get.offNamed(Routes.home);
+      if (!mounted) return;
+      if (AuthService.to.isLoggedIn.value) {
+        Get.offNamed(Routes.home);
+      } else {
+        Get.offNamed(Routes.login, arguments: Routes.home);
+      }
     });
   }
 

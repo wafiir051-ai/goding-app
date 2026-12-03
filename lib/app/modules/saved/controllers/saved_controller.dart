@@ -54,7 +54,7 @@ class SavedController extends GetxController {
   }
 
   Future<void> logout() async {
-    Get.offAllNamed(Routes.home);
+    Get.offAllNamed(Routes.login, arguments: Routes.home);
     await AuthService.to.logout();
   }
 }

@@ -5,6 +5,7 @@ import '../../../routes/app_routes.dart';
 import '../../home/views/tutorial_card.dart';
 import '../controllers/saved_controller.dart';
 import '../../../core/services/translation_service.dart';
+import '../../../core/widgets/translated.dart';
 
 class SavedView extends GetView<SavedController> {
   const SavedView({super.key});
@@ -38,7 +39,7 @@ class SavedView extends GetView<SavedController> {
           child: ListTile(
             onTap: () => Get.toNamed(Routes.detail, arguments: recipe.tutorial),
             leading: TutorialImage(recipe.tutorial.thumbnail, width: 56, height: 56),
-            title: Text(recipe.tutorial.name),
+            title: Translated(recipe.tutorial.name, builder: Text.new),
             subtitle: Text(recipe.note.isEmpty ? 'Tanpa catatan'.t : recipe.note),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,

@@ -61,6 +61,10 @@ const languageNames = {
 };
 
 const uiStrings = [
+  'Eh, sini deh...',
+  'Dramanya',
+  'Bocoran orang dalam',
+  'Lihat dulu tanpa akun',
   'Akun ini telah dinonaktifkan.',
   'Batal',
   'Belajar Ngoding',
@@ -113,7 +117,6 @@ const uiStrings = [
   'Tutorial belum tersimpan. Coba lagi.',
   'Tutorial tidak ditemukan. Coba kata lain.',
   'Ubah catatan',
-  'Versi Gosip',
   'dengan Gosip',
   'Bahasa',
   'Framework',

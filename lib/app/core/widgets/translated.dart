@@ -5,7 +5,7 @@ import '../services/markdown_translator.dart';
 import '../services/translation_service.dart';
 
 class Translated extends StatefulWidget {
-  const Translated(this.text, {super.key, this.from = 'en', this.markdown = false, required this.builder});
+  const Translated(this.text, {super.key, this.from = 'auto', this.markdown = false, required this.builder});
 
   final String text;
   final String from;
@@ -22,8 +22,10 @@ class _TranslatedState extends State<Translated> {
 
   Future<String> _translate() {
     final service = TranslationService.to;
-    Future<String> one(String value) => service.translate(value, from: widget.from);
-    return widget.markdown ? translateMarkdown(widget.text, one) : one(widget.text);
+    final result = widget.markdown
+        ? translateMarkdown(widget.text, (lines) => service.translateAll(lines, from: widget.from))
+        : service.translate(widget.text, from: widget.from);
+    return result.catchError((Object _) => widget.text);
   }
 
   @override

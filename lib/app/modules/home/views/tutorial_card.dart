@@ -16,7 +16,7 @@ class TutorialImage extends StatelessWidget {
     url,
     width: width,
     height: height,
-    fit: BoxFit.cover,
+    fit: BoxFit.contain,
     errorBuilder: (_, _, _) => SizedBox(width: width, height: height, child: const Icon(Icons.code)),
   );
 }
