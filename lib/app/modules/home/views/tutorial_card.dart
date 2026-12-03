@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/translated.dart';
 import '../../../data/models/tutorial_model.dart';
 
 class TutorialImage extends StatelessWidget {
@@ -26,20 +28,34 @@ class TutorialCard extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Card(
-    child: InkWell(
-      onTap: onTap,
-      child: Row(
-        children: [
-          TutorialImage(tutorial.thumbnail, width: 100, height: 100),
-          Expanded(
-            child: ListTile(
-              title: Text(tutorial.name, maxLines: 2, overflow: TextOverflow.ellipsis),
-              subtitle: tutorial.subtitle.isEmpty ? null : Text(tutorial.subtitle),
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Card(
+      child: InkWell(
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AspectRatio(aspectRatio: 1000 / 420, child: TutorialImage(tutorial.thumbnail)),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 6,
+                children: [
+                  Translated(
+                    tutorial.name,
+                    builder: (value) =>
+                        Text(value, style: text.titleMedium!.copyWith(fontWeight: FontWeight.w700)),
+                  ),
+                  if (tutorial.subtitle.isNotEmpty)
+                    Text(tutorial.subtitle, style: text.bodySmall!.copyWith(color: AppTheme.cyan)),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

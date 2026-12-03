@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/core/services/auth_service.dart';
 import 'app/core/services/theme_service.dart';
+import 'app/core/services/translation_service.dart';
 import 'app/core/theme/app_theme.dart';
 import 'app/data/local/tutorial_local_data_source.dart';
 import 'app/data/models/tutorial_model.dart';
@@ -21,8 +22,13 @@ Future<void> main() async {
   await Hive.initFlutter();
   Hive.registerAdapter(TutorialAdapter());
   await TutorialLocalDataSource.open();
-  Get.put(ThemeService(await SharedPreferences.getInstance()), permanent: true);
+  final prefs = await SharedPreferences.getInstance();
+  Get.put(ThemeService(prefs), permanent: true);
+  final translation = Get.put(TranslationService(prefs), permanent: true);
   runApp(const GodingApp());
+  if (translation.language.value.isNotEmpty) {
+    translation.select(translation.language.value).catchError((_) {});
+  }
 }
 
 class GodingApp extends StatelessWidget {

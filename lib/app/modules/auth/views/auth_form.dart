@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/services/translation_service.dart';
+
 class AuthForm extends StatelessWidget {
   const AuthForm({super.key, required this.title, required this.formKey, required this.children});
 
@@ -42,8 +44,8 @@ class EmailField extends StatelessWidget {
     controller: controller,
     validator: validator,
     keyboardType: TextInputType.emailAddress,
-    autofillHints: const [AutofillHints.email],
-    decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.mail_outline)),
+    autofillHints: [AutofillHints.email],
+    decoration: InputDecoration(labelText: 'Email'.t, prefixIcon: const Icon(Icons.mail_outline)),
   );
 }
 
@@ -53,13 +55,13 @@ class PasswordField extends StatelessWidget {
     required this.controller,
     required this.validator,
     required this.isHidden,
-    this.label = 'Kata sandi',
+    this.label,
   });
 
   final TextEditingController controller;
   final FormFieldValidator<String> validator;
   final RxBool isHidden;
-  final String label;
+  final String? label;
 
   @override
   Widget build(BuildContext context) => Obx(
@@ -68,10 +70,10 @@ class PasswordField extends StatelessWidget {
       validator: validator,
       obscureText: isHidden.value,
       decoration: InputDecoration(
-        labelText: label,
+        labelText: label ?? 'Kata sandi'.t,
         prefixIcon: const Icon(Icons.lock_outline),
         suffixIcon: IconButton(
-          tooltip: isHidden.value ? 'Tampilkan sandi' : 'Sembunyikan sandi',
+          tooltip: isHidden.value ? 'Tampilkan sandi'.t : 'Sembunyikan sandi'.t,
           onPressed: isHidden.toggle,
           icon: Icon(isHidden.value ? Icons.visibility_off : Icons.visibility),
         ),

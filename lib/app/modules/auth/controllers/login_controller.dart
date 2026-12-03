@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../core/services/auth_service.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../../../routes/app_routes.dart';
+import '../../../core/services/translation_service.dart';
 
 class LoginController extends GetxController {
   final formKey = GlobalKey<FormState>();
@@ -19,7 +20,7 @@ class LoginController extends GetxController {
       await AuthService.to.login(emailController.text, passwordController.text);
       _finish();
     } catch (e) {
-      showMessage('Gagal Masuk', AuthService.errorMessage(e), error: true);
+      showMessage('Gagal Masuk'.t, AuthService.errorMessage(e), error: true);
     } finally {
       isLoading.value = false;
     }
@@ -38,7 +39,7 @@ class LoginController extends GetxController {
       Get.closeAllSnackbars();
       Get.back(result: true);
     }
-    showMessage('Berhasil', 'Selamat datang di Goding');
+    showMessage('Berhasil'.t, 'Selamat datang di Goding'.t);
   }
 
   @override

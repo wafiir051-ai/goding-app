@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../../../data/models/tutorial_model.dart';
 import '../../../data/repositories/tutorial_repository.dart';
+import '../../../core/services/translation_service.dart';
 
 class HomeController extends GetxController {
   HomeController(this._repository);
@@ -33,7 +34,7 @@ class HomeController extends GetxController {
       final result = await _repository.find(query: query.value.trim(), category: category.value);
       if (request == _request) tutorials.assignAll(result);
     } catch (_) {
-      if (request == _request) errorMessage.value = 'Gagal memuat tutorial. Periksa koneksi internet.';
+      if (request == _request) errorMessage.value = 'Gagal memuat tutorial. Periksa koneksi internet.'.t;
     } finally {
       if (request == _request) isLoading.value = false;
     }

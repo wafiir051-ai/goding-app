@@ -8,6 +8,7 @@ import '../../../data/models/saved_recipe_model.dart';
 import '../../../data/repositories/tutorial_repository.dart';
 import '../../../data/repositories/saved_repository.dart';
 import '../../../routes/app_routes.dart';
+import '../../../core/services/translation_service.dart';
 
 class DetailController extends GetxController {
   DetailController(this._tutorials, this._saved);
@@ -31,7 +32,7 @@ class DetailController extends GetxController {
     try {
       tutorial.value = await _tutorials.detail(tutorial.value.id);
     } catch (_) {
-      errorMessage.value = 'Gagal memuat isi tutorial.';
+      errorMessage.value = 'Gagal memuat isi tutorial.'.t;
     } finally {
       isLoading.value = false;
     }
@@ -46,9 +47,9 @@ class DetailController extends GetxController {
     if (note == null) return;
     try {
       await _saved.save(AuthService.to.uid.value, SavedRecipe(tutorial: tutorial.value, note: note));
-      showMessage('Tersimpan', '${tutorial.value.name} masuk ke daftar belajar');
+      showMessage('Tersimpan'.t, '${tutorial.value.name}: ${'Tersimpan di daftar belajar'.t}');
     } catch (_) {
-      showMessage('Gagal', 'Tutorial belum tersimpan. Coba lagi.', error: true);
+      showMessage('Gagal'.t, 'Tutorial belum tersimpan. Coba lagi.'.t, error: true);
     }
   }
 }

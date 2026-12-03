@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../data/categories.dart';
+import '../../../core/services/translation_service.dart';
 
 class CategoryBar extends StatelessWidget {
   const CategoryBar({super.key, required this.selected});
@@ -23,11 +24,11 @@ class CategoryBar extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: ActionChip(
               avatar: const Icon(Icons.grid_view_rounded),
-              label: const Text('Semua kategori'),
+              label: Text('Semua kategori'.t),
               onPressed: _openSheet,
             ),
           ),
-          _chip('Semua', ''),
+          _chip('Semua'.t, ''),
           if (label != null) _chip(label, current),
           for (final entry in all.entries)
             if (entry.value != current) _chip(entry.key, entry.value),
@@ -55,7 +56,7 @@ class CategoryBar extends StatelessWidget {
           shrinkWrap: true,
           padding: const EdgeInsets.all(20),
           children: [
-            for (final (title, items) in [('Bahasa', languages), ('Framework', frameworks)]) ...[
+            for (final (title, items) in [('Bahasa'.t, languages), ('Framework'.t, frameworks)]) ...[
               Text(title, style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 8),
               Wrap(

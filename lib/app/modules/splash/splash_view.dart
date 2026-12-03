@@ -29,7 +29,7 @@ class _SplashViewState extends State<SplashView> with SingleTickerProviderStateM
     if (_controller.isAnimating || _controller.isCompleted) return;
     if (MediaQuery.disableAnimationsOf(context)) _controller.duration = const Duration(milliseconds: 1);
     _controller.forward().whenComplete(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 400));
+      await Future<void>.delayed(const Duration(milliseconds: 900));
       if (mounted) Get.offNamed(Routes.home);
     });
   }
@@ -80,9 +80,19 @@ class _SplashViewState extends State<SplashView> with SingleTickerProviderStateM
             opacity: _title,
             child: SlideTransition(
               position: Tween(begin: const Offset(0, 0.5), end: Offset.zero).animate(_title),
-              child: const Text(
-                'Goding',
-                style: TextStyle(color: Colors.white, fontSize: 36, fontWeight: FontWeight.w800),
+              child: const Column(
+                children: [
+                  Text(
+                    'Goding',
+                    style: TextStyle(color: Colors.white, fontSize: 36, fontWeight: FontWeight.w800),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    'Solusi Digital Premium',
+                    style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600),
+                  ),
+                  Text('untuk Bisnis Modern', style: TextStyle(color: AppTheme.cyan, fontSize: 16)),
+                ],
               ),
             ),
           ),

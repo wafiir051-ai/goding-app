@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 
+import 'translation_service.dart';
+
 class AuthService extends GetxService {
   static AuthService get to => Get.find();
 
@@ -54,14 +56,14 @@ class AuthService extends GetxService {
   static String errorMessage(Object error) {
     final code = error is FirebaseAuthException ? error.code : '';
     return switch (code) {
-      'email-already-in-use' => 'Email ini sudah terdaftar. Silakan masuk.',
-      'invalid-email' => 'Format email tidak valid.',
-      'weak-password' => 'Kata sandi terlalu lemah. Gunakan minimal 6 karakter.',
-      'user-not-found' || 'wrong-password' || 'invalid-credential' => 'Email atau kata sandi salah.',
-      'user-disabled' => 'Akun ini telah dinonaktifkan.',
-      'too-many-requests' => 'Terlalu banyak percobaan. Coba lagi nanti.',
-      'network-request-failed' => 'Koneksi internet bermasalah.',
-      _ => 'Terjadi kesalahan. Silakan coba lagi.',
+      'email-already-in-use' => 'Email ini sudah terdaftar. Silakan masuk.'.t,
+      'invalid-email' => 'Format email tidak valid.'.t,
+      'weak-password' => 'Kata sandi terlalu lemah. Gunakan minimal 6 karakter.'.t,
+      'user-not-found' || 'wrong-password' || 'invalid-credential' => 'Email atau kata sandi salah.'.t,
+      'user-disabled' => 'Akun ini telah dinonaktifkan.'.t,
+      'too-many-requests' => 'Terlalu banyak percobaan. Coba lagi nanti.'.t,
+      'network-request-failed' => 'Koneksi internet bermasalah.'.t,
+      _ => 'Terjadi kesalahan. Silakan coba lagi.'.t,
     };
   }
 }

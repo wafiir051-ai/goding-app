@@ -7,7 +7,7 @@ class AppTheme {
 
   static ThemeData get light => _build(Brightness.light, const Color(0xFFF6F8FC), Colors.white);
 
-  static ThemeData get dark => _build(Brightness.dark, const Color(0xFF0B0D12), const Color(0xFF151922));
+  static ThemeData get dark => _build(Brightness.dark, const Color(0xFF08090C), const Color(0xFF12151C));
 
   static ThemeData _build(Brightness brightness, Color background, Color surface) {
     final scheme = ColorScheme.fromSeed(
@@ -18,7 +18,25 @@ class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: background,
       appBarTheme: AppBarTheme(backgroundColor: background, scrolledUnderElevation: 0),
-      cardTheme: CardThemeData(color: surface, clipBehavior: Clip.antiAlias),
+      cardTheme: CardThemeData(
+        color: surface,
+        clipBehavior: Clip.antiAlias,
+        margin: const EdgeInsets.only(bottom: 16),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: cyan.withValues(alpha: 0.18)),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        shape: const StadiumBorder(),
+        side: BorderSide(color: cyan.withValues(alpha: 0.4)),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          side: const BorderSide(color: cyan),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: surface,
