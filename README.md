@@ -1,4 +1,4 @@
-# LimStore
+# Goding
 
 Aplikasi katalog resep masakan dengan Flutter, GetX, TheMealDB, dan Firebase.
 

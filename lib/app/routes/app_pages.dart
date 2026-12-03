@@ -10,10 +10,12 @@ import '../modules/auth/views/login_view.dart';
 import '../modules/auth/views/register_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/splash/splash_view.dart';
 import 'app_routes.dart';
 
 abstract class AppPages {
   static final pages = <GetPage>[
+    GetPage(name: Routes.splash, page: () => const SplashView()),
     GetPage(name: Routes.home, page: () => const HomeView(), binding: HomeBinding()),
     GetPage(name: Routes.detail, page: () => const DetailView(), binding: DetailBinding()),
     GetPage(
