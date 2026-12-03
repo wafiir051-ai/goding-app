@@ -6,7 +6,7 @@ Aplikasi tutorial ngoding dengan penjelasan santai "Versi Gosip". Proyek akhir B
 
 - Daftar tutorial dari [DEV.to API](https://developers.forem.com/api), pencarian, dan kategori bahasa serta framework
 - Versi Gosip: penjelasan singkat berbahasa Indonesia untuk tiap kategori
-- Login dan daftar dengan Firebase Authentication, catatan pribadi di Cloud Firestore
+- Login dan daftar dengan Firebase Authentication (email atau Google), catatan pribadi di Cloud Firestore
 - Cache offline (Hive CE) dan mode gelap/terang
 - Terjemahan di perangkat (Google ML Kit) dengan 59 bahasa, khusus Android. Model bahasa diunduh saat pertama dipakai
 

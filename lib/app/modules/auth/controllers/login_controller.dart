@@ -26,6 +26,21 @@ class LoginController extends GetxController {
     }
   }
 
+  Future<void> loginWithGoogle() async {
+    if (isLoading.value) return;
+    isLoading.value = true;
+    try {
+      await AuthService.to.loginWithGoogle();
+      _finish();
+    } catch (e) {
+      if (!AuthService.isCancelled(e)) {
+        showMessage('Gagal Masuk'.t, AuthService.errorMessage(e), error: true);
+      }
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   Future<void> openRegister() async {
     final registered = await Get.toNamed(Routes.register);
     if (registered == true) _finish();

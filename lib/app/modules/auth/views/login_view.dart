@@ -21,6 +21,14 @@ class LoginView extends GetView<LoginController> {
         isHidden: controller.isHidden,
       ),
       SubmitButton(label: 'Masuk'.t, isLoading: controller.isLoading, onPressed: controller.login),
+      Obx(
+        () => OutlinedButton.icon(
+          onPressed: controller.isLoading.value ? null : controller.loginWithGoogle,
+          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
+          icon: const Icon(Icons.account_circle_outlined),
+          label: Text('Masuk dengan Google'.t),
+        ),
+      ),
       TextButton(onPressed: controller.openRegister, child: Text('Belum punya akun? Daftar'.t)),
     ],
   );

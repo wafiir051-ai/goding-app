@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 import 'translation_service.dart';
@@ -47,6 +48,18 @@ class AuthService extends GetxService {
     final result = await _firebase.createUserWithEmailAndPassword(email: email.trim(), password: password);
     _apply(result.user);
   }
+
+  Future<void> loginWithGoogle() async {
+    final provider = GoogleAuthProvider();
+    final result = kIsWeb
+        ? await _firebase.signInWithPopup(provider)
+        : await _firebase.signInWithProvider(provider);
+    _apply(result.user);
+  }
+
+  static bool isCancelled(Object error) =>
+      error is FirebaseAuthException &&
+      const ['web-context-canceled', 'popup-closed-by-user', 'canceled'].contains(error.code);
 
   Future<void> logout() async {
     await _firebase.signOut();

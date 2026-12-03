@@ -94,6 +94,7 @@ const uiStrings = [
   'Konfirmasi kata sandi tidak sama',
   'Logout',
   'Masuk',
+  'Masuk dengan Google',
   'Minimal 6 karakter',
   'Perubahan belum tersimpan. Coba lagi.',
   'Pilih bahasa',
