@@ -45,6 +45,7 @@ class Tutorial {
   final String body;
 
   static const materiPrefix = 'goding-';
+  static const coverPrefix = 'cover:';
 
   bool get isMateri => id.startsWith(materiPrefix);
   String get sourceLanguage => isMateri ? 'id' : 'auto';

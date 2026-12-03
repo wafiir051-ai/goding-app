@@ -32,15 +32,12 @@ class HomeController extends GetxController {
     final request = ++_request;
     isLoading.value = true;
     errorMessage.value = '';
-    var own = <Tutorial>[];
     try {
-      own = await _materi.list(category: category.value, query: query.value.trim());
+      final own = await _materi.list(category: category.value, query: query.value.trim());
       final result = await _repository.find(query: query.value.trim(), category: category.value);
       if (request == _request) tutorials.assignAll([...own, ...result]);
     } catch (_) {
-      if (request != _request) return;
-      tutorials.assignAll(own);
-      if (own.isEmpty) errorMessage.value = 'Gagal memuat tutorial. Periksa koneksi internet.'.t;
+      if (request == _request) errorMessage.value = 'Gagal memuat tutorial. Periksa koneksi internet.'.t;
     } finally {
       if (request == _request) isLoading.value = false;
     }

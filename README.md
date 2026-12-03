@@ -4,13 +4,14 @@ Aplikasi tutorial ngoding dengan penjelasan santai "Versi Gosip". Proyek akhir B
 
 ## Fitur
 
-- Daftar tutorial dari [DEV.to API](https://developers.forem.com/api), pencarian, dan kategori bahasa serta framework
-- Versi Gosip: penjelasan singkat berbahasa Indonesia untuk tiap kategori
+- Alur: logo beranimasi, lalu masuk atau daftar (email atau Google), lalu beranda. Bisa juga melihat tanpa akun
+- Materi gosip buatan sendiri untuk 48 bahasa dan framework, ditambah daftar tutorial dari [DEV.to API](https://developers.forem.com/api), pencarian, dan kategori bahasa serta framework
+- Versi Gosip di beranda, kartu, dan halaman artikel
 - Login dan daftar dengan Firebase Authentication (email atau Google), catatan pribadi di Cloud Firestore
 - Cache offline (Hive CE) dan mode gelap/terang
-- Terjemahan di perangkat (Google ML Kit) dengan 59 bahasa, khusus Android. Model bahasa diunduh saat pertama dipakai
+- Terjemahan 59 bahasa lewat layanan Google Translate publik (tidak resmi, bisa dibatasi), dengan Google ML Kit di Android sebagai cadangan
 
-Pencarian menyaring 50 artikel terbaru pada kategori yang dipilih. Artikel DEV.to umumnya berbahasa Inggris.
+Pencarian menyaring materi Goding dan 50 artikel terbaru pada kategori yang dipilih. Artikel DEV.to umumnya berbahasa Inggris.
 
 ## Wireframe
 

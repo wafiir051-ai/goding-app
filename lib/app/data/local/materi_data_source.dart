@@ -15,6 +15,7 @@ class MateriDataSource {
       id: '${Tutorial.materiPrefix}$tag',
       name: source.substring(2, end).trim(),
       category: '#$tag',
+      thumbnail: '${Tutorial.coverPrefix}$tag',
       author: 'Goding',
       body: source.substring(end).trim(),
     );
