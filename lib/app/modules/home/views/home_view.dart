@@ -5,8 +5,11 @@ import 'package:shimmer/shimmer.dart';
 import '../../../core/services/theme_service.dart';
 import '../../../core/widgets/reveal.dart';
 import '../../../routes/app_routes.dart';
+import '../../../data/gossip.dart';
 import '../controllers/home_controller.dart';
-import 'meal_card.dart';
+import 'category_bar.dart';
+import 'gossip_card.dart';
+import 'tutorial_card.dart';
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
@@ -37,34 +40,14 @@ class HomeView extends GetView<HomeController> {
             onChanged: (value) => controller.query.value = value,
             onSubmitted: (_) => controller.load(),
             textInputAction: TextInputAction.search,
-            decoration: const InputDecoration(hintText: 'Cari resep...', prefixIcon: Icon(Icons.search)),
+            decoration: const InputDecoration(hintText: 'Cari tutorial...', prefixIcon: Icon(Icons.search)),
           ),
         ),
-        SizedBox(height: 48, child: Obx(_chips)),
+        CategoryBar(selected: controller.category),
         Expanded(child: Obx(_content)),
       ],
     ),
   );
-
-  Widget _chips() {
-    final selected = controller.category.value;
-    final names = ['', ...controller.categories];
-    return ListView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      children: [
-        for (final name in names)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: ChoiceChip(
-              label: Text(name.isEmpty ? 'Semua' : name),
-              selected: selected == name,
-              onSelected: (_) => controller.category.value = name,
-            ),
-          ),
-      ],
-    );
-  }
 
   Widget _content() {
     if (controller.isLoading.value) return const _Loading();
@@ -81,18 +64,25 @@ class HomeView extends GetView<HomeController> {
         ),
       );
     }
-    if (controller.meals.isEmpty) return const Center(child: Text('Resep tidak ditemukan. Coba kata lain.'));
+    if (controller.tutorials.isEmpty) {
+      return const Center(child: Text('Tutorial tidak ditemukan. Coba kata lain.'));
+    }
+    final story = gossip[controller.category.value];
     return RefreshIndicator(
       onRefresh: controller.load,
-      child: ListView.builder(
+      child: ListView(
         padding: const EdgeInsets.all(12),
-        itemCount: controller.meals.length,
-        itemBuilder: (_, index) => Reveal(
-          child: MealCard(
-            meal: controller.meals[index],
-            onTap: () => Get.toNamed(Routes.detail, arguments: controller.meals[index]),
-          ),
-        ),
+        children: [
+          if (story != null) Reveal(key: ValueKey(story), child: GossipCard(story)),
+          for (final tutorial in controller.tutorials)
+            Reveal(
+              key: ValueKey(tutorial.id),
+              child: TutorialCard(
+                tutorial: tutorial,
+                onTap: () => Get.toNamed(Routes.detail, arguments: tutorial),
+              ),
+            ),
+        ],
       ),
     );
   }

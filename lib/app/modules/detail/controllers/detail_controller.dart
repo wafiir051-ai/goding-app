@@ -3,35 +3,35 @@ import 'package:get/get.dart';
 import '../../../core/services/auth_service.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../../../core/widgets/note_dialog.dart';
-import '../../../data/models/meal_model.dart';
+import '../../../data/models/tutorial_model.dart';
 import '../../../data/models/saved_recipe_model.dart';
-import '../../../data/repositories/meal_repository.dart';
+import '../../../data/repositories/tutorial_repository.dart';
 import '../../../data/repositories/saved_repository.dart';
 import '../../../routes/app_routes.dart';
 
 class DetailController extends GetxController {
-  DetailController(this._meals, this._saved);
+  DetailController(this._tutorials, this._saved);
 
-  final MealRepository _meals;
+  final TutorialRepository _tutorials;
   final SavedRepository _saved;
 
-  late final meal = (Get.arguments as Meal).obs;
+  late final tutorial = (Get.arguments as Tutorial).obs;
   final isLoading = false.obs;
   final errorMessage = ''.obs;
 
   @override
   void onInit() {
     super.onInit();
-    if (meal.value.instructions.isEmpty) fetch();
+    if (tutorial.value.body.isEmpty) fetch();
   }
 
   Future<void> fetch() async {
     isLoading.value = true;
     errorMessage.value = '';
     try {
-      meal.value = await _meals.detail(meal.value.id) ?? meal.value;
+      tutorial.value = await _tutorials.detail(tutorial.value.id);
     } catch (_) {
-      errorMessage.value = 'Gagal memuat detail resep.';
+      errorMessage.value = 'Gagal memuat isi tutorial.';
     } finally {
       isLoading.value = false;
     }
@@ -45,10 +45,10 @@ class DetailController extends GetxController {
     final note = await showNoteDialog();
     if (note == null) return;
     try {
-      await _saved.save(AuthService.to.uid.value, SavedRecipe(meal: meal.value, note: note));
-      showMessage('Tersimpan', '${meal.value.name} masuk ke rencana masak');
+      await _saved.save(AuthService.to.uid.value, SavedRecipe(tutorial: tutorial.value, note: note));
+      showMessage('Tersimpan', '${tutorial.value.name} masuk ke daftar belajar');
     } catch (_) {
-      showMessage('Gagal', 'Resep belum tersimpan. Coba lagi.', error: true);
+      showMessage('Gagal', 'Tutorial belum tersimpan. Coba lagi.', error: true);
     }
   }
 }

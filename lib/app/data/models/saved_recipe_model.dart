@@ -1,27 +1,27 @@
-import 'meal_model.dart';
+import 'tutorial_model.dart';
 
 class SavedRecipe {
-  const SavedRecipe({required this.meal, required this.note});
+  const SavedRecipe({required this.tutorial, required this.note});
 
   factory SavedRecipe.fromMap(String id, Map<String, dynamic> data) => SavedRecipe(
-    meal: Meal(
+    tutorial: Tutorial(
       id: id,
       name: data['name'] as String? ?? '',
       thumbnail: data['thumbnail'] as String? ?? '',
       category: data['category'] as String? ?? '',
-      area: data['area'] as String? ?? '',
+      author: data['author'] as String? ?? '',
     ),
     note: data['note'] as String? ?? '',
   );
 
-  final Meal meal;
+  final Tutorial tutorial;
   final String note;
 
   Map<String, dynamic> toMap() => {
-    'name': meal.name,
-    'thumbnail': meal.thumbnail,
-    'category': meal.category,
-    'area': meal.area,
+    'name': tutorial.name,
+    'thumbnail': tutorial.thumbnail,
+    'category': tutorial.category,
+    'author': tutorial.author,
     'note': note,
   };
 }

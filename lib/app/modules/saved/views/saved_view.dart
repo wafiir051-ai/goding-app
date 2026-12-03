@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../routes/app_routes.dart';
-import '../../home/views/meal_card.dart';
+import '../../home/views/tutorial_card.dart';
 import '../controllers/saved_controller.dart';
 
 class SavedView extends GetView<SavedController> {
@@ -27,7 +27,7 @@ class SavedView extends GetView<SavedController> {
     if (controller.errorMessage.isNotEmpty) return Center(child: Text(controller.errorMessage.value));
     final recipes = controller.recipes.toList();
     if (controller.isLoading.value) return const Center(child: CircularProgressIndicator());
-    if (recipes.isEmpty) return const Center(child: Text('Belum ada resep tersimpan.'));
+    if (recipes.isEmpty) return const Center(child: Text('Belum ada tutorial tersimpan.'));
     return ListView.builder(
       padding: const EdgeInsets.all(12),
       itemCount: recipes.length,
@@ -35,9 +35,9 @@ class SavedView extends GetView<SavedController> {
         final recipe = recipes[index];
         return Card(
           child: ListTile(
-            onTap: () => Get.toNamed(Routes.detail, arguments: recipe.meal),
-            leading: MealImage(recipe.meal.thumbnail, width: 56, height: 56),
-            title: Text(recipe.meal.name),
+            onTap: () => Get.toNamed(Routes.detail, arguments: recipe.tutorial),
+            leading: TutorialImage(recipe.tutorial.thumbnail, width: 56, height: 56),
+            title: Text(recipe.tutorial.name),
             subtitle: Text(recipe.note.isEmpty ? 'Tanpa catatan' : recipe.note),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
