@@ -248,3 +248,45 @@ const gossip = <String, Gossip>{
     tip: 'Baca panduan review Apple sebelum kirim aplikasi.',
   ),
 };
+
+const generalGossip = (
+  story: 'Di kampung ngoding ini warganya macem-macem. Ada yang jago bikin web, ada yang pegang aplikasi HP, ada yang sibuk ngurus data. Pilih satu kategori, nanti aibnya dibongkar.',
+  drama: 'Dramanya, banyak yang pengen belajar semuanya sekaligus. Minggu pertama semangat, minggu kedua bingung mau lanjut yang mana.',
+  tip: 'Pilih satu dulu, bikin satu proyek kecil sampai jadi. Baru lirik tetangga sebelah.',
+);
+
+const teasers = [
+  'Sstt, yang ini lagi diomongin anak-anak ngoding.',
+  'Katanya sih, abis baca ini ada yang langsung buka laptop.',
+  'Jangan bilang siapa-siapa, ada ilmu daging di dalamnya.',
+  'Tetangga sebelah udah baca, masa kamu belum?',
+  'Ini nih yang bikin grup programmer rame semalem.',
+];
+
+const interjections = [
+  'Eh bentar, bagian ini jangan dilewat. Ini inti omongannya.',
+  'Nah lho, mulai seru. Dengerin baik-baik.',
+  'Sini merapat, rahasianya dibuka di sini.',
+  'Yang suka asal copas biasanya kepeleset di bagian ini.',
+  'Masih nyimak kan? Gosipnya belum selesai.',
+  'Ini bagian yang sering bikin orang bilang, oh gitu toh.',
+];
+
+Gossip gossipFor(String category) =>
+    category.split(' ').map((tag) => gossip[tag.replaceFirst('#', '')]).nonNulls.firstOrNull ?? generalGossip;
+
+String teaserFor(String title) => teasers[title.hashCode.abs() % teasers.length];
+
+List<String> splitSections(String markdown) {
+  final sections = <List<String>>[[]];
+  var inCode = false;
+  for (final line in markdown.split('\n')) {
+    final trimmed = line.trimLeft();
+    if (trimmed.startsWith('```') || trimmed.startsWith('~~~')) inCode = !inCode;
+    if (!inCode && RegExp(r'^#{1,3}\s').hasMatch(line) && sections.last.any((l) => l.trim().isNotEmpty)) {
+      sections.add([]);
+    }
+    sections.last.add(line);
+  }
+  return [for (final section in sections) section.join('\n')];
+}

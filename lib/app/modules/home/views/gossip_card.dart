@@ -42,3 +42,29 @@ class GossipCard extends StatelessWidget {
     ],
   );
 }
+
+class GossipBubble extends StatelessWidget {
+  const GossipBubble(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.symmetric(vertical: 12),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(gradient: AppTheme.gradient, borderRadius: BorderRadius.circular(14)),
+    child: Row(
+      spacing: 10,
+      children: [
+        const Icon(Icons.record_voice_over, color: Colors.white),
+        Expanded(
+          child: Translated(
+            text,
+            from: 'id',
+            builder: (value) => Text(value, style: const TextStyle(color: Colors.white)),
+          ),
+        ),
+      ],
+    ),
+  );
+}

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/translated.dart';
+import '../../../data/gossip.dart';
 import '../../../data/models/tutorial_model.dart';
 
 class TutorialImage extends StatelessWidget {
@@ -47,6 +48,12 @@ class TutorialCard extends StatelessWidget {
                     tutorial.name,
                     builder: (value) =>
                         Text(value, style: text.titleMedium!.copyWith(fontWeight: FontWeight.w700)),
+                  ),
+                  Translated(
+                    teaserFor(tutorial.name),
+                    from: 'id',
+                    builder: (value) =>
+                        Text(value, style: text.bodyMedium!.copyWith(fontStyle: FontStyle.italic)),
                   ),
                   if (tutorial.subtitle.isNotEmpty)
                     Text(tutorial.subtitle, style: text.bodySmall!.copyWith(color: AppTheme.cyan)),

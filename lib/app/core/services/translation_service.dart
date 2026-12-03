@@ -36,6 +36,7 @@ class TranslationService extends GetxService {
       final ui = <String, String>{};
       if (code.isNotEmpty && code != 'id') {
         final results = await translateAll(uiStrings, from: 'id', to: code);
+        if (listEquals(results, uiStrings)) throw StateError('terjemahan menu gagal');
         ui.addAll(Map.fromIterables(uiStrings, results));
       }
       _ui
@@ -74,14 +75,30 @@ class TranslationService extends GetxService {
     }
 
     for (final batch in batches) {
-      final parts = (await _translate(batch.join('\n'), from, target)).split('\n');
-      for (var i = 0; i < batch.length; i++) {
-        _cache[key(batch[i])] = parts.length == batch.length
-            ? parts[i]
-            : await _translate(batch[i], from, target);
+      try {
+        await _translateBatch(batch, from, target, key);
+      } catch (_) {
+        await Future<void>.delayed(const Duration(seconds: 1));
+        try {
+          await _translateBatch(batch, from, target, key);
+        } catch (error) {
+          debugPrint('Satu paket terjemahan gagal: $error');
+        }
       }
     }
     return [for (final text in texts) _cache[key(text)] ?? text];
+  }
+
+  Future<void> _translateBatch(
+    List<String> batch,
+    String from,
+    String to,
+    String Function(String) key,
+  ) async {
+    final parts = (await _translate(batch.join('\n'), from, to)).split('\n');
+    for (var i = 0; i < batch.length; i++) {
+      _cache[key(batch[i])] = parts.length == batch.length ? parts[i] : await _translate(batch[i], from, to);
+    }
   }
 
   Future<String> _translate(String text, String from, String to) async {

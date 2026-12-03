@@ -31,24 +31,21 @@ class DetailView extends GetView<DetailController> {
                   Translated(tutorial.name, builder: (value) => Text(value, style: text.headlineSmall)),
                   Text(tutorial.subtitle),
                   const SizedBox(height: 20),
-                  if (tutorial.category
-                          .split(' ')
-                          .map((tag) => gossip[tag.replaceFirst('#', '')])
-                          .nonNulls
-                          .firstOrNull
-                      case final story?)
-                    GossipCard(story),
+                  GossipCard(gossipFor(tutorial.category)),
                   if (controller.isLoading.value) const Center(child: CircularProgressIndicator()),
                   if (controller.errorMessage.isNotEmpty) ...[
                     Text(controller.errorMessage.value),
                     TextButton(onPressed: controller.fetch, child: Text('Coba Lagi'.t)),
                   ],
                   if (tutorial.body.isNotEmpty)
-                    Translated(
-                      tutorial.body,
-                      markdown: true,
-                      builder: (value) => MarkdownBody(data: value, selectable: true),
-                    )
+                    for (final (index, section) in splitSections(tutorial.body).indexed) ...[
+                      if (index > 0) GossipBubble(interjections[(index - 1) % interjections.length]),
+                      Translated(
+                        section,
+                        markdown: true,
+                        builder: (value) => MarkdownBody(data: value, selectable: true),
+                      ),
+                    ]
                   else
                     Translated(tutorial.description, builder: Text.new),
                 ],
