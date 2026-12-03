@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/translated.dart';
+import '../../../core/services/translation_service.dart';
 
 class GossipCard extends StatelessWidget {
   const GossipCard(this.story, {super.key});
@@ -16,11 +18,15 @@ class GossipCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 6,
       children: [
-        const Text(
-          'Versi Gosip',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
+        Text(
+          'Versi Gosip'.t,
+          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
         ),
-        Text(story, style: const TextStyle(color: Colors.white)),
+        Translated(
+          story,
+          from: 'id',
+          builder: (value) => Text(value, style: const TextStyle(color: Colors.white)),
+        ),
       ],
     ),
   );

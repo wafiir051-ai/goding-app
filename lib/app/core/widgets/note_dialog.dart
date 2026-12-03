@@ -1,24 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../services/translation_service.dart';
+
 Future<String?> showNoteDialog([String initial = '']) {
   var note = initial;
   return Get.dialog<String>(
     AlertDialog(
-      title: const Text('Catatan pribadi'),
+      title: Text('Catatan pribadi'.t),
       content: TextFormField(
         initialValue: initial,
         onChanged: (value) => note = value,
         autofocus: true,
         maxLines: 3,
         maxLength: 200,
-        decoration: const InputDecoration(hintText: 'Contoh: dipelajari akhir pekan'),
+        decoration: InputDecoration(hintText: 'Contoh: dipelajari akhir pekan'.t),
       ),
       actions: [
-        TextButton(onPressed: () => Get.back<String>(), child: const Text('Batal')),
+        TextButton(onPressed: () => Get.back<String>(), child: Text('Batal'.t)),
         TextButton(
           onPressed: () => Get.back(result: note.trim()),
-          child: const Text('Simpan'),
+          child: Text('Simpan'.t),
         ),
       ],
     ),

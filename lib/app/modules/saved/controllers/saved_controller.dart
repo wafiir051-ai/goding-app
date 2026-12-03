@@ -6,6 +6,7 @@ import '../../../core/widgets/note_dialog.dart';
 import '../../../data/models/saved_recipe_model.dart';
 import '../../../data/repositories/saved_repository.dart';
 import '../../../routes/app_routes.dart';
+import '../../../core/services/translation_service.dart';
 
 class SavedController extends GetxController {
   SavedController(this._repository);
@@ -31,7 +32,7 @@ class SavedController extends GetxController {
           })
           .handleError((_) {
             isLoading.value = false;
-            errorMessage.value = 'Gagal memuat catatan.';
+            errorMessage.value = 'Gagal memuat catatan.'.t;
           }),
     );
   }
@@ -48,7 +49,7 @@ class SavedController extends GetxController {
     try {
       await action();
     } catch (_) {
-      showMessage('Gagal', 'Perubahan belum tersimpan. Coba lagi.', error: true);
+      showMessage('Gagal'.t, 'Perubahan belum tersimpan. Coba lagi.'.t, error: true);
     }
   }
 
