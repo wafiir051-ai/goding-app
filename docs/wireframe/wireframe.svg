@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1000" font-family="sans-serif" font-size="14" fill="#111">
 <rect width="1180" height="1000" fill="#fff"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
-<text x="40" y="32" font-weight="bold">LimStore: wireframe dan alur layar</text>
+<text x="40" y="32" font-weight="bold">Goding: wireframe dan alur layar</text>
 <text x="40" y="70" font-weight="bold">1. Home</text>
 <rect x="40" y="80" width="260" height="410" rx="8" fill="none" stroke="#333"/>
 <rect x="56" y="96" width="228" height="40" rx="8" fill="none" stroke="#333"/>
-<text x="66" y="121.0" font-weight="normal">AppBar: LimStore  [tema][tersimpan]</text>
+<text x="66" y="121.0" font-weight="normal">AppBar: Goding  [tema][tersimpan]</text>
 <rect x="56" y="148" width="228" height="36" rx="8" fill="none" stroke="#333"/>
 <text x="66" y="171.0" font-weight="normal">Cari resep...</text>
 <rect x="56" y="196" width="228" height="32" rx="8" fill="none" stroke="#333"/>

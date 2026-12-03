@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../core/services/theme_service.dart';
+import '../../../core/widgets/reveal.dart';
 import '../../../routes/app_routes.dart';
 import '../controllers/home_controller.dart';
 import 'meal_card.dart';
@@ -13,7 +14,7 @@ class HomeView extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: const Text('LimStore'),
+      title: const Text('Goding'),
       actions: [
         IconButton(
           tooltip: 'Ganti tema',
@@ -86,9 +87,11 @@ class HomeView extends GetView<HomeController> {
       child: ListView.builder(
         padding: const EdgeInsets.all(12),
         itemCount: controller.meals.length,
-        itemBuilder: (_, index) => MealCard(
-          meal: controller.meals[index],
-          onTap: () => Get.toNamed(Routes.detail, arguments: controller.meals[index]),
+        itemBuilder: (_, index) => Reveal(
+          child: MealCard(
+            meal: controller.meals[index],
+            onTap: () => Get.toNamed(Routes.detail, arguments: controller.meals[index]),
+          ),
         ),
       ),
     );

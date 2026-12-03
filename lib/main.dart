@@ -22,20 +22,20 @@ Future<void> main() async {
   Hive.registerAdapter(MealAdapter());
   await MealLocalDataSource.open();
   Get.put(ThemeService(await SharedPreferences.getInstance()), permanent: true);
-  runApp(const LimStoreApp());
+  runApp(const GodingApp());
 }
 
-class LimStoreApp extends StatelessWidget {
-  const LimStoreApp({super.key});
+class GodingApp extends StatelessWidget {
+  const GodingApp({super.key});
 
   @override
   Widget build(BuildContext context) => GetMaterialApp(
-    title: 'LimStore',
+    title: 'Goding',
     debugShowCheckedModeBanner: false,
     theme: AppTheme.light,
     darkTheme: AppTheme.dark,
     themeMode: ThemeService.to.mode,
-    initialRoute: Routes.home,
+    initialRoute: Routes.splash,
     getPages: AppPages.pages,
   );
 }

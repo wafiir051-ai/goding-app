@@ -38,7 +38,7 @@ class LoginController extends GetxController {
       Get.closeAllSnackbars();
       Get.back(result: true);
     }
-    showMessage('Berhasil', 'Selamat datang di LimStore');
+    showMessage('Berhasil', 'Selamat datang di Goding');
   }
 
   @override
