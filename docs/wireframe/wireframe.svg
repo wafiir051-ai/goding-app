@@ -7,25 +7,25 @@
 <rect x="56" y="96" width="228" height="40" rx="8" fill="none" stroke="#333"/>
 <text x="66" y="121.0" font-weight="normal">AppBar: Goding  [tema][tersimpan]</text>
 <rect x="56" y="148" width="228" height="36" rx="8" fill="none" stroke="#333"/>
-<text x="66" y="171.0" font-weight="normal">Cari resep...</text>
+<text x="66" y="171.0" font-weight="normal">Cari tutorial...</text>
 <rect x="56" y="196" width="228" height="32" rx="8" fill="none" stroke="#333"/>
-<text x="66" y="217.0" font-weight="normal">Chip: Semua | Chicken | Seafood</text>
+<text x="66" y="217.0" font-weight="normal">Chip bahasa/framework + Versi Gosip</text>
 <rect x="56" y="240" width="228" height="68" rx="8" fill="none" stroke="#333"/>
-<text x="66" y="279.0" font-weight="normal">[gambar] Judul + kategori</text>
+<text x="66" y="279.0" font-weight="normal">[gambar] Judul + penulis</text>
 <rect x="56" y="320" width="228" height="68" rx="8" fill="none" stroke="#333"/>
-<text x="66" y="359.0" font-weight="normal">[gambar] Judul + kategori</text>
+<text x="66" y="359.0" font-weight="normal">[gambar] Judul + penulis</text>
 <rect x="56" y="400" width="228" height="68" rx="8" fill="none" stroke="#333"/>
-<text x="66" y="439.0" font-weight="normal">[gambar] Judul + kategori</text>
+<text x="66" y="439.0" font-weight="normal">[gambar] Judul + penulis</text>
 <text x="460" y="70" font-weight="bold">2. Detail</text>
 <rect x="460" y="80" width="260" height="410" rx="8" fill="none" stroke="#333"/>
 <rect x="476" y="96" width="228" height="130" rx="8" fill="none" stroke="#333"/>
 <text x="486" y="166.0" font-weight="normal">Gambar besar</text>
 <rect x="476" y="238" width="228" height="44" rx="8" fill="none" stroke="#333"/>
-<text x="486" y="265.0" font-weight="normal">Judul, kategori, asal</text>
+<text x="486" y="265.0" font-weight="normal">Judul, penulis, tag</text>
 <rect x="476" y="294" width="228" height="60" rx="8" fill="none" stroke="#333"/>
-<text x="486" y="329.0" font-weight="normal">Daftar bahan</text>
+<text x="486" y="329.0" font-weight="normal">Isi tutorial (markdown)</text>
 <rect x="476" y="366" width="228" height="70" rx="8" fill="none" stroke="#333"/>
-<text x="486" y="406.0" font-weight="normal">Langkah memasak</text>
+<text x="486" y="406.0" font-weight="normal">Contoh kode</text>
 <rect x="476" y="448" width="228" height="40" rx="8" fill="none" stroke="#333"/>
 <text x="486" y="473.0" font-weight="normal">[ Simpan + catatan ]</text>
 <text x="880" y="70" font-weight="bold">3. Login</text>
@@ -57,11 +57,11 @@
 <rect x="476" y="576" width="228" height="48" rx="8" fill="none" stroke="#333"/>
 <text x="486" y="605.0" font-weight="normal">Email akun + [Logout]</text>
 <rect x="476" y="636" width="228" height="64" rx="8" fill="none" stroke="#333"/>
-<text x="486" y="673.0" font-weight="normal">Resep + catatan  [ubah][hapus]</text>
+<text x="486" y="673.0" font-weight="normal">Tutorial + catatan  [ubah][hapus]</text>
 <rect x="476" y="712" width="228" height="64" rx="8" fill="none" stroke="#333"/>
-<text x="486" y="749.0" font-weight="normal">Resep + catatan  [ubah][hapus]</text>
+<text x="486" y="749.0" font-weight="normal">Tutorial + catatan  [ubah][hapus]</text>
 <rect x="476" y="788" width="228" height="64" rx="8" fill="none" stroke="#333"/>
-<text x="486" y="825.0" font-weight="normal">Resep + catatan  [ubah][hapus]</text>
+<text x="486" y="825.0" font-weight="normal">Tutorial + catatan  [ubah][hapus]</text>
 <path d="M300 300 H458" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
 <text x="335" y="290" font-weight="normal">klik kartu</text>
 <path d="M720 300 H878" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
@@ -73,4 +73,5 @@
 <text x="180" y="750" font-weight="normal">ikon tersimpan (sudah login)</text>
 <path d="M170 760 V960 H1160 V300 H1142" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
 <text x="350" y="990" font-weight="normal">belum login: AuthMiddleware ke Login, lalu kembali</text>
+<text x="40" y="60">Pembuka: logo Goding beranimasi, lalu ke Home</text>
 </svg>

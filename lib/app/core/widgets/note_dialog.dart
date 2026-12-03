@@ -12,7 +12,7 @@ Future<String?> showNoteDialog([String initial = '']) {
         autofocus: true,
         maxLines: 3,
         maxLength: 200,
-        decoration: const InputDecoration(hintText: 'Contoh: masak untuk akhir pekan'),
+        decoration: const InputDecoration(hintText: 'Contoh: dipelajari akhir pekan'),
       ),
       actions: [
         TextButton(onPressed: () => Get.back<String>(), child: const Text('Batal')),

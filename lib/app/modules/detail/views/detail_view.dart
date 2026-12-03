@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:get/get.dart';
 
-import '../../home/views/meal_card.dart';
+import '../../home/views/tutorial_card.dart';
 import '../controllers/detail_controller.dart';
 
 class DetailView extends GetView<DetailController> {
@@ -12,36 +13,31 @@ class DetailView extends GetView<DetailController> {
     final text = Theme.of(context).textTheme;
     return Scaffold(
       body: Obx(() {
-        final meal = controller.meal.value;
+        final tutorial = controller.tutorial.value;
         return CustomScrollView(
           slivers: [
             SliverAppBar(
               expandedHeight: 300,
               pinned: true,
               stretch: true,
-              flexibleSpace: FlexibleSpaceBar(background: MealImage(meal.thumbnail)),
+              flexibleSpace: FlexibleSpaceBar(background: TutorialImage(tutorial.thumbnail)),
             ),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
               sliver: SliverList.list(
                 children: [
-                  Text(meal.name, style: text.headlineSmall),
-                  Text(meal.subtitle),
+                  Text(tutorial.name, style: text.headlineSmall),
+                  Text(tutorial.subtitle),
                   const SizedBox(height: 20),
                   if (controller.isLoading.value) const Center(child: CircularProgressIndicator()),
                   if (controller.errorMessage.isNotEmpty) ...[
                     Text(controller.errorMessage.value),
                     TextButton(onPressed: controller.fetch, child: const Text('Coba Lagi')),
                   ],
-                  if (meal.ingredients.isNotEmpty) ...[
-                    Text('Bahan', style: text.titleLarge),
-                    for (final item in meal.ingredients) Text('•  $item'),
-                    const SizedBox(height: 20),
-                  ],
-                  if (meal.instructions.isNotEmpty) ...[
-                    Text('Cara memasak', style: text.titleLarge),
-                    Text(meal.instructions),
-                  ],
+                  if (tutorial.body.isNotEmpty)
+                    MarkdownBody(data: tutorial.body, selectable: true)
+                  else
+                    Text(tutorial.description),
                 ],
               ),
             ),

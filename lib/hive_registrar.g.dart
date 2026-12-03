@@ -3,16 +3,16 @@
 // Check in to version control
 
 import 'package:hive_ce/hive_ce.dart';
-import 'package:limstore/app/data/models/meal_model.dart';
+import 'package:limstore/app/data/models/tutorial_model.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
-    registerAdapter(MealAdapter());
+    registerAdapter(TutorialAdapter());
   }
 }
 
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
-    registerAdapter(MealAdapter());
+    registerAdapter(TutorialAdapter());
   }
 }

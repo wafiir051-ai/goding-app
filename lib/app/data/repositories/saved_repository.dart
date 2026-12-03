@@ -15,7 +15,8 @@ class SavedRepository {
           .snapshots()
           .map((snapshot) => [for (final doc in snapshot.docs) SavedRecipe.fromMap(doc.id, doc.data())]);
 
-  Future<void> save(String uid, SavedRecipe recipe) => _saved(uid).doc(recipe.meal.id).set(recipe.toMap());
+  Future<void> save(String uid, SavedRecipe recipe) =>
+      _saved(uid).doc(recipe.tutorial.id).set(recipe.toMap());
 
   Future<void> delete(String uid, String id) => _saved(uid).doc(id).delete();
 }

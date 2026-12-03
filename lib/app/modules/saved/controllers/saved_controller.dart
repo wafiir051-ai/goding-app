@@ -39,10 +39,10 @@ class SavedController extends GetxController {
   Future<void> edit(SavedRecipe recipe) async {
     final note = await showNoteDialog(recipe.note);
     if (note == null) return;
-    await _run(() => _repository.save(_uid, SavedRecipe(meal: recipe.meal, note: note)));
+    await _run(() => _repository.save(_uid, SavedRecipe(tutorial: recipe.tutorial, note: note)));
   }
 
-  Future<void> delete(SavedRecipe recipe) => _run(() => _repository.delete(_uid, recipe.meal.id));
+  Future<void> delete(SavedRecipe recipe) => _run(() => _repository.delete(_uid, recipe.tutorial.id));
 
   Future<void> _run(Future<void> Function() action) async {
     try {
