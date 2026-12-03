@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1000" font-family="sans-serif" font-size="14" fill="#111">
+<rect width="1180" height="1000" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<text x="40" y="32" font-weight="bold">LimStore: wireframe dan alur layar</text>
+<text x="40" y="70" font-weight="bold">1. Home</text>
+<rect x="40" y="80" width="260" height="410" rx="8" fill="none" stroke="#333"/>
+<rect x="56" y="96" width="228" height="40" rx="8" fill="none" stroke="#333"/>
+<text x="66" y="121.0" font-weight="normal">AppBar: LimStore  [tema][tersimpan]</text>
+<rect x="56" y="148" width="228" height="36" rx="8" fill="none" stroke="#333"/>
+<text x="66" y="171.0" font-weight="normal">Cari resep...</text>
+<rect x="56" y="196" width="228" height="32" rx="8" fill="none" stroke="#333"/>
+<text x="66" y="217.0" font-weight="normal">Chip: Semua | Chicken | Seafood</text>
+<rect x="56" y="240" width="228" height="68" rx="8" fill="none" stroke="#333"/>
+<text x="66" y="279.0" font-weight="normal">[gambar] Judul + kategori</text>
+<rect x="56" y="320" width="228" height="68" rx="8" fill="none" stroke="#333"/>
+<text x="66" y="359.0" font-weight="normal">[gambar] Judul + kategori</text>
+<rect x="56" y="400" width="228" height="68" rx="8" fill="none" stroke="#333"/>
+<text x="66" y="439.0" font-weight="normal">[gambar] Judul + kategori</text>
+<text x="460" y="70" font-weight="bold">2. Detail</text>
+<rect x="460" y="80" width="260" height="410" rx="8" fill="none" stroke="#333"/>
+<rect x="476" y="96" width="228" height="130" rx="8" fill="none" stroke="#333"/>
+<text x="486" y="166.0" font-weight="normal">Gambar besar</text>
+<rect x="476" y="238" width="228" height="44" rx="8" fill="none" stroke="#333"/>
+<text x="486" y="265.0" font-weight="normal">Judul, kategori, asal</text>
+<rect x="476" y="294" width="228" height="60" rx="8" fill="none" stroke="#333"/>
+<text x="486" y="329.0" font-weight="normal">Daftar bahan</text>
+<rect x="476" y="366" width="228" height="70" rx="8" fill="none" stroke="#333"/>
+<text x="486" y="406.0" font-weight="normal">Langkah memasak</text>
+<rect x="476" y="448" width="228" height="40" rx="8" fill="none" stroke="#333"/>
+<text x="486" y="473.0" font-weight="normal">[ Simpan + catatan ]</text>
+<text x="880" y="70" font-weight="bold">3. Login</text>
+<rect x="880" y="80" width="260" height="410" rx="8" fill="none" stroke="#333"/>
+<rect x="896" y="96" width="228" height="60" rx="8" fill="none" stroke="#333"/>
+<text x="906" y="131.0" font-weight="normal">Judul Masuk</text>
+<rect x="896" y="168" width="228" height="44" rx="8" fill="none" stroke="#333"/>
+<text x="906" y="195.0" font-weight="normal">Email</text>
+<rect x="896" y="224" width="228" height="44" rx="8" fill="none" stroke="#333"/>
+<text x="906" y="251.0" font-weight="normal">Password (min 6)</text>
+<rect x="896" y="280" width="228" height="44" rx="8" fill="none" stroke="#333"/>
+<text x="906" y="307.0" font-weight="normal">[ Masuk ]</text>
+<rect x="896" y="336" width="228" height="36" rx="8" fill="none" stroke="#333"/>
+<text x="906" y="359.0" font-weight="normal">Belum punya akun? Daftar</text>
+<text x="880" y="550" font-weight="bold">4. Register</text>
+<rect x="880" y="560" width="260" height="410" rx="8" fill="none" stroke="#333"/>
+<rect x="896" y="576" width="228" height="60" rx="8" fill="none" stroke="#333"/>
+<text x="906" y="611.0" font-weight="normal">Judul Daftar</text>
+<rect x="896" y="648" width="228" height="44" rx="8" fill="none" stroke="#333"/>
+<text x="906" y="675.0" font-weight="normal">Email</text>
+<rect x="896" y="704" width="228" height="44" rx="8" fill="none" stroke="#333"/>
+<text x="906" y="731.0" font-weight="normal">Password</text>
+<rect x="896" y="760" width="228" height="44" rx="8" fill="none" stroke="#333"/>
+<text x="906" y="787.0" font-weight="normal">Konfirmasi password</text>
+<rect x="896" y="816" width="228" height="44" rx="8" fill="none" stroke="#333"/>
+<text x="906" y="843.0" font-weight="normal">[ Daftar ]</text>
+<text x="460" y="550" font-weight="bold">5. Tersimpan (Firestore)</text>
+<rect x="460" y="560" width="260" height="410" rx="8" fill="none" stroke="#333"/>
+<rect x="476" y="576" width="228" height="48" rx="8" fill="none" stroke="#333"/>
+<text x="486" y="605.0" font-weight="normal">Email akun + [Logout]</text>
+<rect x="476" y="636" width="228" height="64" rx="8" fill="none" stroke="#333"/>
+<text x="486" y="673.0" font-weight="normal">Resep + catatan  [ubah][hapus]</text>
+<rect x="476" y="712" width="228" height="64" rx="8" fill="none" stroke="#333"/>
+<text x="486" y="749.0" font-weight="normal">Resep + catatan  [ubah][hapus]</text>
+<rect x="476" y="788" width="228" height="64" rx="8" fill="none" stroke="#333"/>
+<text x="486" y="825.0" font-weight="normal">Resep + catatan  [ubah][hapus]</text>
+<path d="M300 300 H458" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="335" y="290" font-weight="normal">klik kartu</text>
+<path d="M720 300 H878" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="736" y="290" font-weight="normal">simpan, belum</text>
+<text x="736" y="320" font-weight="normal">login</text>
+<path d="M1010 492 V545" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="1020" y="525" font-weight="normal">Daftar</text>
+<path d="M170 492 V760 H458" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="180" y="750" font-weight="normal">ikon tersimpan (sudah login)</text>
+<path d="M170 760 V960 H1160 V300 H1142" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="350" y="990" font-weight="normal">belum login: AuthMiddleware ke Login, lalu kembali</text>
+</svg>
