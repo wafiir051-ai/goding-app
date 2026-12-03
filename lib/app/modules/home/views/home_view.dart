@@ -1,0 +1,74 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:shimmer/shimmer.dart';
+
+import '../controllers/home_controller.dart';
+import 'meal_card.dart';
+
+class HomeView extends GetView<HomeController> {
+  const HomeView({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('LimStore')),
+    body: Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          child: TextField(
+            controller: controller.searchController,
+            onChanged: (value) => controller.query.value = value,
+            onSubmitted: (_) => controller.load(),
+            textInputAction: TextInputAction.search,
+            decoration: const InputDecoration(hintText: 'Cari resep...', prefixIcon: Icon(Icons.search)),
+          ),
+        ),
+        Expanded(child: Obx(_content)),
+      ],
+    ),
+  );
+
+  Widget _content() {
+    if (controller.isLoading.value) return const _Loading();
+    if (controller.errorMessage.isNotEmpty) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 12,
+          children: [
+            const Icon(Icons.wifi_off, size: 48),
+            Text(controller.errorMessage.value, textAlign: TextAlign.center),
+            OutlinedButton(onPressed: controller.load, child: const Text('Coba Lagi')),
+          ],
+        ),
+      );
+    }
+    if (controller.meals.isEmpty) return const Center(child: Text('Resep tidak ditemukan. Coba kata lain.'));
+    return RefreshIndicator(
+      onRefresh: controller.load,
+      child: ListView.builder(
+        padding: const EdgeInsets.all(12),
+        itemCount: controller.meals.length,
+        itemBuilder: (_, index) => MealCard(meal: controller.meals[index], onTap: () {}),
+      ),
+    );
+  }
+}
+
+class _Loading extends StatelessWidget {
+  const _Loading();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Shimmer.fromColors(
+      baseColor: colors.surfaceContainerHighest,
+      highlightColor: colors.surfaceContainerLow,
+      child: ListView.builder(
+        padding: const EdgeInsets.all(12),
+        itemCount: 6,
+        itemBuilder: (_, _) => const Card(child: SizedBox(height: 100)),
+      ),
+    );
+  }
+}
