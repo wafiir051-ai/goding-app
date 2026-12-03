@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../../../core/services/theme_service.dart';
 import '../../../routes/app_routes.dart';
 import '../controllers/home_controller.dart';
 import 'meal_card.dart';
@@ -14,6 +15,11 @@ class HomeView extends GetView<HomeController> {
     appBar: AppBar(
       title: const Text('LimStore'),
       actions: [
+        IconButton(
+          tooltip: 'Ganti tema',
+          onPressed: ThemeService.to.toggle,
+          icon: const Icon(Icons.brightness_6_outlined),
+        ),
         IconButton(
           tooltip: 'Catatan tersimpan',
           onPressed: () => Get.toNamed(Routes.saved),
@@ -33,10 +39,31 @@ class HomeView extends GetView<HomeController> {
             decoration: const InputDecoration(hintText: 'Cari resep...', prefixIcon: Icon(Icons.search)),
           ),
         ),
+        SizedBox(height: 48, child: Obx(_chips)),
         Expanded(child: Obx(_content)),
       ],
     ),
   );
+
+  Widget _chips() {
+    final selected = controller.category.value;
+    final names = ['', ...controller.categories];
+    return ListView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      children: [
+        for (final name in names)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: ChoiceChip(
+              label: Text(name.isEmpty ? 'Semua' : name),
+              selected: selected == name,
+              onSelected: (_) => controller.category.value = name,
+            ),
+          ),
+      ],
+    );
+  }
 
   Widget _content() {
     if (controller.isLoading.value) return const _Loading();

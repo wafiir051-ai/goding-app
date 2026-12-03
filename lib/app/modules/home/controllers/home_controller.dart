@@ -14,12 +14,15 @@ class HomeController extends GetxController {
   final query = ''.obs;
   final isLoading = false.obs;
   final errorMessage = ''.obs;
+  final categories = <String>[].obs;
+  final category = ''.obs;
   int _request = 0;
 
   @override
   void onInit() {
     super.onInit();
     debounce(query, (_) => load(), time: const Duration(milliseconds: 500));
+    ever(category, (_) => load());
     load();
   }
 
@@ -28,7 +31,8 @@ class HomeController extends GetxController {
     isLoading.value = true;
     errorMessage.value = '';
     try {
-      final result = await _repository.search(query.value.trim());
+      if (categories.isEmpty) _loadCategories();
+      final result = await _repository.find(query: query.value.trim(), category: category.value);
       if (request == _request) meals.assignAll(result);
     } catch (_) {
       if (request == _request) errorMessage.value = 'Gagal memuat resep. Periksa koneksi internet.';
@@ -36,6 +40,8 @@ class HomeController extends GetxController {
       if (request == _request) isLoading.value = false;
     }
   }
+
+  Future<void> _loadCategories() async => categories.assignAll(await _repository.categories());
 
   @override
   void onClose() {
