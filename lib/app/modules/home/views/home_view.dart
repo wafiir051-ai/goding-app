@@ -62,14 +62,14 @@ class HomeView extends GetView<HomeController> {
     if (controller.tutorials.isEmpty) {
       return Center(child: Text('Tutorial tidak ditemukan. Coba kata lain.'.t));
     }
-    final story = gossip[controller.category.value];
+    final story = gossip[controller.category.value] ?? generalGossip;
     return RefreshIndicator(
       onRefresh: controller.load,
       child: ListView(
         padding: const EdgeInsets.all(12),
         children: [
-          if (story == null && controller.query.value.isEmpty) const HeroTitle(),
-          if (story != null) Reveal(key: ValueKey(story), child: GossipCard(story)),
+          if (story == generalGossip && controller.query.value.isEmpty) const HeroTitle(),
+          Reveal(key: ValueKey(story), child: GossipCard(story)),
           for (final tutorial in controller.tutorials)
             Reveal(
               key: ValueKey(tutorial.id),

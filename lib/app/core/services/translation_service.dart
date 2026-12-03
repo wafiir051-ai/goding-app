@@ -4,6 +4,7 @@ import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'languages.dart';
+import 'online_translator.dart';
 
 final _ui = <String, String>{};
 
@@ -14,7 +15,9 @@ extension Translate on String {
 class TranslationService extends GetxService {
   static TranslationService get to => Get.find();
 
-  TranslationService(this._prefs);
+  TranslationService(this._prefs, {OnlineTranslator? online}) : _online = online ?? OnlineTranslator();
+
+  final OnlineTranslator _online;
 
   static const _key = 'language';
   final SharedPreferences _prefs;
@@ -31,12 +34,10 @@ class TranslationService extends GetxService {
     isBusy.value = true;
     try {
       final ui = <String, String>{};
-      if (code.isNotEmpty && code != 'id' && isSupported) {
-        for (final text in uiStrings) {
-          ui[text] = await translate(text, from: 'id', to: code);
-        }
-      } else if (code == 'id' && isSupported) {
-        await _translator('en', code);
+      if (code.isNotEmpty && code != 'id') {
+        final results = await translateAll(uiStrings, from: 'id', to: code);
+        if (listEquals(results, uiStrings)) throw StateError('terjemahan menu gagal');
+        ui.addAll(Map.fromIterables(uiStrings, results));
       }
       _ui
         ..clear()
@@ -51,10 +52,76 @@ class TranslationService extends GetxService {
 
   Future<String> translate(String text, {String from = 'en', String? to}) async {
     final target = to ?? language.value;
-    if (!isSupported || target.isEmpty || target == from || text.trim().isEmpty) return text;
+    if (target.isEmpty || target == from || text.trim().isEmpty) return text;
     final key = '$from>$target:$text';
-    return _cache[key] ??= await (await _translator(from, target)).translateText(text);
+    return _cache[key] ??= await _translate(text, from, target);
   }
+
+  Future<List<String>> translateAll(List<String> texts, {String from = 'auto', String? to}) async {
+    final target = to ?? language.value;
+    if (target.isEmpty || target == from) return texts;
+    String key(String text) => '$from>$target:$text';
+    final missing = texts.toSet().where((t) => t.trim().isNotEmpty && !_cache.containsKey(key(t)));
+
+    final batches = <List<String>>[];
+    var size = 0;
+    for (final text in missing) {
+      if (batches.isEmpty || size + text.length > 3000) {
+        batches.add([]);
+        size = 0;
+      }
+      batches.last.add(text);
+      size += text.length;
+    }
+
+    for (final batch in batches) {
+      try {
+        await _translateBatch(batch, from, target, key);
+      } catch (_) {
+        await Future<void>.delayed(const Duration(seconds: 1));
+        try {
+          await _translateBatch(batch, from, target, key);
+        } catch (error) {
+          debugPrint('Satu paket terjemahan gagal: $error');
+        }
+      }
+    }
+    return [for (final text in texts) _cache[key(text)] ?? text];
+  }
+
+  Future<void> _translateBatch(
+    List<String> batch,
+    String from,
+    String to,
+    String Function(String) key,
+  ) async {
+    final parts = (await _translate(batch.join('\n'), from, to)).split('\n');
+    for (var i = 0; i < batch.length; i++) {
+      _cache[key(batch[i])] = parts.length == batch.length ? parts[i] : await _translate(batch[i], from, to);
+    }
+  }
+
+  Future<String> _translate(String text, String from, String to) async {
+    if (from == 'auto') {
+      try {
+        return await _online.translate(text, from, to);
+      } catch (_) {
+        if (!isSupported || to == 'en') rethrow;
+        return _onDevice(text, 'en', to);
+      }
+    }
+    if (isSupported) {
+      try {
+        return await _onDevice(text, from, to);
+      } catch (error) {
+        debugPrint('ML Kit gagal, pakai terjemahan online: $error');
+      }
+    }
+    return _online.translate(text, from, to);
+  }
+
+  Future<String> _onDevice(String text, String from, String to) async =>
+      (await _translator(from, to)).translateText(text);
 
   Future<OnDeviceTranslator> _translator(String from, String to) async {
     final existing = _translators['$from>$to'];

@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/services/translation_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/translated.dart';
-import '../../../core/services/translation_service.dart';
+import '../../../data/gossip.dart';
 
 class GossipCard extends StatelessWidget {
-  const GossipCard(this.story, {super.key});
+  const GossipCard(this.gossip, {super.key});
 
-  final String story;
+  final Gossip gossip;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -15,17 +16,53 @@ class GossipCard extends StatelessWidget {
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(gradient: AppTheme.gradient, borderRadius: BorderRadius.circular(18)),
     child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 6,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 12,
       children: [
-        Text(
-          'Versi Gosip'.t,
-          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
-        ),
-        Translated(
-          story,
-          from: 'id',
-          builder: (value) => Text(value, style: const TextStyle(color: Colors.white)),
+        _part('Eh, sini deh...'.t, gossip.story),
+        _part('Dramanya'.t, gossip.drama),
+        _part('Bocoran orang dalam'.t, gossip.tip),
+      ],
+    ),
+  );
+
+  Widget _part(String title, String body) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: 4,
+    children: [
+      Text(
+        title,
+        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
+      ),
+      Translated(
+        body,
+        from: 'id',
+        builder: (value) => Text(value, style: const TextStyle(color: Colors.white)),
+      ),
+    ],
+  );
+}
+
+class GossipBubble extends StatelessWidget {
+  const GossipBubble(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.symmetric(vertical: 12),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(gradient: AppTheme.gradient, borderRadius: BorderRadius.circular(14)),
+    child: Row(
+      spacing: 10,
+      children: [
+        const Icon(Icons.record_voice_over, color: Colors.white),
+        Expanded(
+          child: Translated(
+            text,
+            from: 'id',
+            builder: (value) => Text(value, style: const TextStyle(color: Colors.white)),
+          ),
         ),
       ],
     ),

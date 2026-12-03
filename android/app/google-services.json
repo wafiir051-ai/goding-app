@@ -12,7 +12,12 @@
           "package_name": "com.example.e_commerce_smk"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "337470052416-j1lnhkicb3olh13oseh8m1909vaeolap.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB2LePUL-1CI3S-JDXqd7so-loePmmFQoc"
@@ -20,7 +25,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "337470052416-j1lnhkicb3olh13oseh8m1909vaeolap.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "337470052416-1upi7jho4olgc3gq5k8nge6gnmlobnm2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.eCommerceSmk"
+              }
+            }
+          ]
         }
       }
     },
@@ -31,7 +48,20 @@
           "package_name": "com.example.limstore"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "337470052416-0scde1pcs7jl4akkv1njm6teli7e5jrh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.limstore",
+            "certificate_hash": "559683c96bfcb5cba61f4ff2fd4c43892bdf9311"
+          }
+        },
+        {
+          "client_id": "337470052416-j1lnhkicb3olh13oseh8m1909vaeolap.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB2LePUL-1CI3S-JDXqd7so-loePmmFQoc"
@@ -39,7 +69,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "337470052416-j1lnhkicb3olh13oseh8m1909vaeolap.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "337470052416-1upi7jho4olgc3gq5k8nge6gnmlobnm2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.eCommerceSmk"
+              }
+            }
+          ]
         }
       }
     },
@@ -50,7 +92,12 @@
           "package_name": "com.waffirhasanalkamiil.kicksstore"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "337470052416-j1lnhkicb3olh13oseh8m1909vaeolap.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB2LePUL-1CI3S-JDXqd7so-loePmmFQoc"
@@ -58,7 +105,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "337470052416-j1lnhkicb3olh13oseh8m1909vaeolap.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "337470052416-1upi7jho4olgc3gq5k8nge6gnmlobnm2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.eCommerceSmk"
+              }
+            }
+          ]
         }
       }
     }

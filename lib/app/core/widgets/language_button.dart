@@ -28,7 +28,11 @@ class LanguageButton extends StatelessWidget {
       type: MaterialType.transparency,
       child: ListView(
         children: [
-          for (final entry in {'': 'Asli (tanpa terjemahan)'.t, ...languageNames}.entries)
+          for (final entry in {
+            '': 'Asli (tanpa terjemahan)'.t,
+            'id': languageNames['id']!,
+            ...languageNames,
+          }.entries)
             ListTile(
               title: Text(entry.value),
               trailing: TranslationService.to.language.value == entry.key ? const Icon(Icons.check) : null,

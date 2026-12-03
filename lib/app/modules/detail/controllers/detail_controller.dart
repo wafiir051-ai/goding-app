@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../../core/services/auth_service.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../../../core/widgets/note_dialog.dart';
+import '../../../data/local/materi_data_source.dart';
 import '../../../data/models/tutorial_model.dart';
 import '../../../data/models/saved_recipe_model.dart';
 import '../../../data/repositories/tutorial_repository.dart';
@@ -30,7 +31,10 @@ class DetailController extends GetxController {
     isLoading.value = true;
     errorMessage.value = '';
     try {
-      tutorial.value = await _tutorials.detail(tutorial.value.id);
+      final current = tutorial.value;
+      tutorial.value = current.isMateri
+          ? await MateriDataSource().byTag(current.id.substring(Tutorial.materiPrefix.length))
+          : await _tutorials.detail(current.id);
     } catch (_) {
       errorMessage.value = 'Gagal memuat isi tutorial.'.t;
     } finally {

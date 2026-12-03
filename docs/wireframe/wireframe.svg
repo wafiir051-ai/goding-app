@@ -73,5 +73,5 @@
 <text x="180" y="750" font-weight="normal">ikon tersimpan (sudah login)</text>
 <path d="M170 760 V960 H1160 V300 H1142" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
 <text x="350" y="990" font-weight="normal">belum login: AuthMiddleware ke Login, lalu kembali</text>
-<text x="40" y="60">Pembuka: logo Goding beranimasi, lalu ke Home</text>
+<text x="40" y="60">Pembuka: logo Goding beranimasi, lalu ke Login (ke Home bila sudah masuk)</text>
 </svg>

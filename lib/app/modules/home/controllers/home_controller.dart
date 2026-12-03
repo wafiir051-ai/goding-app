@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../data/local/materi_data_source.dart';
 import '../../../data/models/tutorial_model.dart';
 import '../../../data/repositories/tutorial_repository.dart';
 import '../../../core/services/translation_service.dart';
 
 class HomeController extends GetxController {
-  HomeController(this._repository);
+  HomeController(this._repository, [MateriDataSource? materi]) : _materi = materi ?? MateriDataSource();
 
   final TutorialRepository _repository;
+  final MateriDataSource _materi;
 
   final searchController = TextEditingController();
   final tutorials = <Tutorial>[].obs;
@@ -31,8 +33,9 @@ class HomeController extends GetxController {
     isLoading.value = true;
     errorMessage.value = '';
     try {
+      final own = await _materi.list(category: category.value, query: query.value.trim());
       final result = await _repository.find(query: query.value.trim(), category: category.value);
-      if (request == _request) tutorials.assignAll(result);
+      if (request == _request) tutorials.assignAll([...own, ...result]);
     } catch (_) {
       if (request == _request) errorMessage.value = 'Gagal memuat tutorial. Periksa koneksi internet.'.t;
     } finally {

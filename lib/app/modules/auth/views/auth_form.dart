@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/services/translation_service.dart';
+import '../../../core/widgets/language_button.dart';
 
 class AuthForm extends StatelessWidget {
   const AuthForm({super.key, required this.title, required this.formKey, required this.children});
@@ -12,7 +13,7 @@ class AuthForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(),
+    appBar: AppBar(actions: const [LanguageButton()]),
     body: SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -23,6 +24,7 @@ class AuthForm extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 16,
             children: [
+              Center(child: ClipOval(child: Image.asset('assets/images/logo.png', width: 96, height: 96))),
               Text(title, style: Theme.of(context).textTheme.headlineMedium),
               ...children,
             ],
