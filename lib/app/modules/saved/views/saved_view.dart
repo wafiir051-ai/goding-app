@@ -39,7 +39,7 @@ class SavedView extends GetView<SavedController> {
           child: ListTile(
             onTap: () => Get.toNamed(Routes.detail, arguments: recipe.tutorial),
             leading: TutorialImage(recipe.tutorial.thumbnail, width: 56, height: 56),
-            title: Translated(recipe.tutorial.name, builder: Text.new),
+            title: Translated(recipe.tutorial.name, from: recipe.tutorial.sourceLanguage, builder: Text.new),
             subtitle: Text(recipe.note.isEmpty ? 'Tanpa catatan'.t : recipe.note),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,

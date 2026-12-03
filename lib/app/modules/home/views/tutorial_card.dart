@@ -13,13 +13,22 @@ class TutorialImage extends StatelessWidget {
   final double? height;
 
   @override
-  Widget build(BuildContext context) => Image.network(
-    url,
-    width: width,
-    height: height,
-    fit: BoxFit.contain,
-    errorBuilder: (_, _, _) => SizedBox(width: width, height: height, child: const Icon(Icons.code)),
-  );
+  Widget build(BuildContext context) => url.isEmpty
+      ? Container(
+          width: width,
+          height: height,
+          decoration: const BoxDecoration(gradient: AppTheme.gradient),
+          alignment: Alignment.center,
+          padding: const EdgeInsets.all(6),
+          child: ClipOval(child: Image.asset('assets/images/logo.png')),
+        )
+      : Image.network(
+          url,
+          width: width,
+          height: height,
+          fit: BoxFit.contain,
+          errorBuilder: (_, _, _) => SizedBox(width: width, height: height, child: const Icon(Icons.code)),
+        );
 }
 
 class TutorialCard extends StatelessWidget {
@@ -46,6 +55,7 @@ class TutorialCard extends StatelessWidget {
                 children: [
                   Translated(
                     tutorial.name,
+                    from: tutorial.sourceLanguage,
                     builder: (value) =>
                         Text(value, style: text.titleMedium!.copyWith(fontWeight: FontWeight.w700)),
                   ),

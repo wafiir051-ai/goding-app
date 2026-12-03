@@ -44,5 +44,10 @@ class Tutorial {
   @HiveField(6)
   final String body;
 
+  static const materiPrefix = 'goding-';
+
+  bool get isMateri => id.startsWith(materiPrefix);
+  String get sourceLanguage => isMateri ? 'id' : 'auto';
+
   String get subtitle => [author, category].where((e) => e.isNotEmpty).join(' · ');
 }

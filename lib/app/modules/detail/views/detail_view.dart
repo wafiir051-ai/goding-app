@@ -28,7 +28,11 @@ class DetailView extends GetView<DetailController> {
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
               sliver: SliverList.list(
                 children: [
-                  Translated(tutorial.name, builder: (value) => Text(value, style: text.headlineSmall)),
+                  Translated(
+                    tutorial.name,
+                    from: tutorial.sourceLanguage,
+                    builder: (value) => Text(value, style: text.headlineSmall),
+                  ),
                   Text(tutorial.subtitle),
                   const SizedBox(height: 20),
                   GossipCard(gossipFor(tutorial.category)),
@@ -42,6 +46,7 @@ class DetailView extends GetView<DetailController> {
                       if (index > 0) GossipBubble(interjections[(index - 1) % interjections.length]),
                       Translated(
                         section,
+                        from: tutorial.sourceLanguage,
                         markdown: true,
                         builder: (value) => MarkdownBody(data: value, selectable: true),
                       ),
