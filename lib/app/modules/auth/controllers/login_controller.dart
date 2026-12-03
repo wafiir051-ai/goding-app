@@ -1,0 +1,49 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../core/services/auth_service.dart';
+import '../../../core/widgets/app_snackbar.dart';
+import '../../../routes/app_routes.dart';
+
+class LoginController extends GetxController {
+  final formKey = GlobalKey<FormState>();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+  final isLoading = false.obs;
+  final isHidden = true.obs;
+
+  Future<void> login() async {
+    if (isLoading.value || !formKey.currentState!.validate()) return;
+    isLoading.value = true;
+    try {
+      await AuthService.to.login(emailController.text, passwordController.text);
+      _finish();
+    } catch (e) {
+      showMessage('Gagal Masuk', AuthService.errorMessage(e), error: true);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> openRegister() async {
+    final registered = await Get.toNamed(Routes.register);
+    if (registered == true) _finish();
+  }
+
+  void _finish() {
+    final next = Get.arguments;
+    if (next is String) {
+      Get.offNamed(next);
+    } else {
+      Get.back(result: true);
+    }
+    showMessage('Berhasil', 'Selamat datang di LimStore');
+  }
+
+  @override
+  void onClose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.onClose();
+  }
+}
