@@ -1,0 +1,61 @@
+Oye, ven aquí...
+El drama
+Dato desde dentro
+Explorar sin cuenta
+Esta cuenta ha sido desactivada.
+Cancelar
+Aprende a Programar
+Aún no hay tutoriales guardados.
+¿No tienes cuenta? Regístrate
+Listo
+Buscar tutoriales...
+Nota personal
+Notas guardadas
+Reintentar
+Ejemplo: estudiar el fin de semana
+Registrarse
+Correo
+Correo o contraseña incorrectos.
+Este correo ya está registrado. Inicia sesión.
+El correo es obligatorio
+Formato de correo no válido.
+Error
+Error al registrarse
+Error al iniciar sesión
+No se pudieron cargar las notas.
+No se pudo cargar el tutorial.
+No se pudieron cargar los tutoriales. Revisa tu conexión.
+Cambiar tema
+Eliminar
+Contraseña
+Contraseña muy débil. Usa al menos 6 caracteres.
+La contraseña es obligatoria
+Problema de conexión a internet.
+Confirmar contraseña
+Las contraseñas no coinciden
+Cerrar sesión
+Iniciar sesión
+Iniciar sesión con Google
+Mínimo 6 caracteres
+Cambios sin guardar. Inténtalo de nuevo.
+Elegir idioma
+Bienvenido a Goding
+Todo
+Todas las categorías
+Ocultar contraseña
+Guardar
+Guardar + Nota
+Mostrar contraseña
+Sin nota
+Algo salió mal. Inténtalo de nuevo.
+Demasiados intentos. Prueba más tarde.
+Guardado
+Guardado en tu lista de estudio
+El tutorial no se guardó. Inténtalo de nuevo.
+No se encontraron tutoriales. Prueba otra palabra.
+Editar nota
+con Chismes
+Lenguajes
+Frameworks
+Original (sin traducción)
+No se pudo descargar la traducción. Revisa tu internet.

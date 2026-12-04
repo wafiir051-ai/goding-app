@@ -1,0 +1,61 @@
+Hey, come here...
+The drama
+Insider tip
+Browse without an account
+This account has been disabled.
+Cancel
+Learn Coding
+No saved tutorials yet.
+No account yet? Sign up
+Success
+Search tutorials...
+Personal note
+Saved notes
+Try Again
+Example: study this weekend
+Sign up
+Email
+Wrong email or password.
+This email is already registered. Please sign in.
+Email is required
+Invalid email format.
+Failed
+Sign Up Failed
+Sign In Failed
+Failed to load notes.
+Failed to load the tutorial.
+Failed to load tutorials. Check your internet connection.
+Change theme
+Delete
+Password
+Password is too weak. Use at least 6 characters.
+Password is required
+Internet connection problem.
+Confirm password
+Passwords do not match
+Log out
+Sign in
+Sign in with Google
+At least 6 characters
+Changes not saved yet. Try again.
+Choose language
+Welcome to Goding
+All
+All categories
+Hide password
+Save
+Save + Note
+Show password
+No note
+Something went wrong. Please try again.
+Too many attempts. Try again later.
+Saved
+Saved to your study list
+Tutorial not saved yet. Try again.
+No tutorials found. Try another word.
+Edit note
+with Gossip
+Languages
+Frameworks
+Original (no translation)
+Translation could not be downloaded. Check your internet.

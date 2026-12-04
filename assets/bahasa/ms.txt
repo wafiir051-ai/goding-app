@@ -1,0 +1,61 @@
+Eh, mari sini...
+Dramanya
+Bocoran orang dalam
+Lihat dulu tanpa akaun
+Akaun ini telah dinyahaktifkan.
+Batal
+Belajar Mengekod
+Belum ada tutorial disimpan.
+Belum ada akaun? Daftar
+Berjaya
+Cari tutorial...
+Nota peribadi
+Nota disimpan
+Cuba Lagi
+Contoh: dipelajari hujung minggu
+Daftar
+E-mel
+E-mel atau kata laluan salah.
+E-mel ini sudah didaftarkan. Sila log masuk.
+E-mel wajib diisi
+Format e-mel tidak sah.
+Gagal
+Gagal Mendaftar
+Gagal Log Masuk
+Gagal memuatkan nota.
+Gagal memuatkan isi tutorial.
+Gagal memuatkan tutorial. Semak sambungan internet.
+Tukar tema
+Padam
+Kata laluan
+Kata laluan terlalu lemah. Guna sekurang-kurangnya 6 aksara.
+Kata laluan wajib diisi
+Sambungan internet bermasalah.
+Sahkan kata laluan
+Kata laluan tidak sepadan
+Log keluar
+Log masuk
+Log masuk dengan Google
+Sekurang-kurangnya 6 aksara
+Perubahan belum disimpan. Cuba lagi.
+Pilih bahasa
+Selamat datang ke Goding
+Semua
+Semua kategori
+Sembunyikan kata laluan
+Simpan
+Simpan + Nota
+Tunjukkan kata laluan
+Tiada nota
+Berlaku ralat. Sila cuba lagi.
+Terlalu banyak percubaan. Cuba lagi nanti.
+Disimpan
+Disimpan dalam senarai belajar
+Tutorial belum disimpan. Cuba lagi.
+Tutorial tidak ditemui. Cuba perkataan lain.
+Ubah nota
+dengan Gosip
+Bahasa
+Rangka Kerja
+Asal (tanpa terjemahan)
+Terjemahan belum dapat dimuat turun. Semak internet.

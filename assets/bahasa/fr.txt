@@ -1,0 +1,61 @@
+Hé, viens voir...
+Le drame
+Le tuyau d'initié
+Parcourir sans compte
+Ce compte a été désactivé.
+Annuler
+Apprendre à Coder
+Aucun tutoriel enregistré.
+Pas de compte ? S'inscrire
+Réussi
+Rechercher des tutoriels...
+Note personnelle
+Notes enregistrées
+Réessayer
+Exemple : à étudier ce week-end
+S'inscrire
+E-mail
+E-mail ou mot de passe incorrect.
+Cet e-mail est déjà inscrit. Connectez-vous.
+L'e-mail est obligatoire
+Format d'e-mail non valide.
+Échec
+Échec de l'inscription
+Échec de la connexion
+Impossible de charger les notes.
+Impossible de charger le tutoriel.
+Impossible de charger les tutoriels. Vérifiez votre connexion.
+Changer de thème
+Supprimer
+Mot de passe
+Mot de passe trop faible. Au moins 6 caractères.
+Le mot de passe est obligatoire
+Problème de connexion internet.
+Confirmer le mot de passe
+Les mots de passe ne correspondent pas
+Se déconnecter
+Se connecter
+Se connecter avec Google
+Au moins 6 caractères
+Modifications non enregistrées. Réessayez.
+Choisir la langue
+Bienvenue sur Goding
+Tout
+Toutes les catégories
+Masquer le mot de passe
+Enregistrer
+Enregistrer + Note
+Afficher le mot de passe
+Sans note
+Une erreur est survenue. Réessayez.
+Trop de tentatives. Réessayez plus tard.
+Enregistré
+Ajouté à votre liste d'étude
+Tutoriel non enregistré. Réessayez.
+Aucun tutoriel trouvé. Essayez un autre mot.
+Modifier la note
+avec des Potins
+Langages
+Frameworks
+Original (sans traduction)
+Impossible de télécharger la traduction. Vérifiez internet.
