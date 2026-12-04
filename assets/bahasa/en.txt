@@ -59,3 +59,6 @@ Languages
 Frameworks
 Original (no translation)
 Translation could not be downloaded. Check your internet.
+Download all languages (offline)
+All languages are ready offline
+Some languages were not downloaded. Check Wi-Fi and storage.

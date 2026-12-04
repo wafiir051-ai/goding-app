@@ -59,3 +59,6 @@ Langages
 Frameworks
 Original (sans traduction)
 Impossible de télécharger la traduction. Vérifiez internet.
+Télécharger toutes les langues (hors ligne)
+Toutes les langues sont prêtes hors ligne
+Certaines langues manquent. Vérifiez le Wi-Fi et l’espace.

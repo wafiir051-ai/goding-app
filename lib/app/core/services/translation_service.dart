@@ -158,6 +158,28 @@ class TranslationService extends GetxService {
   Future<String> _onDevice(String text, String from, String to) async =>
       (await _translator(from, to)).translateText(text);
 
+  final downloadStatus = ''.obs;
+
+  Future<void> downloadAll() async {
+    if (downloadStatus.isNotEmpty) return;
+    final models = OnDeviceTranslatorModelManager();
+    final codes = languageNames.keys.toList();
+    var failed = 0;
+    for (final (index, code) in codes.indexed) {
+      downloadStatus.value = '${index + 1}/${codes.length}';
+      try {
+        if (!await models.isModelDownloaded(code) &&
+            !await models.downloadModel(code, isWifiRequired: true)) {
+          failed++;
+        }
+      } catch (_) {
+        failed++;
+      }
+    }
+    downloadStatus.value = '';
+    if (failed > 0) throw StateError('$failed bahasa belum terunduh');
+  }
+
   Future<void> _prepareOffline(String code) async {
     try {
       for (final from in {'id', 'en'}) {
