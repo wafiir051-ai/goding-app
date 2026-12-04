@@ -35,7 +35,7 @@ class LanguageButton extends StatelessWidget {
                 title: Text('Unduh semua bahasa (offline)'.t),
                 subtitle: Text(
                   TranslationService.to.downloadStatus.isEmpty
-                      ? '± 2 GB, Wi-Fi'
+                      ? '± 2 GB'
                       : TranslationService.to.downloadStatus.value,
                 ),
                 onTap: _downloadAll,

@@ -169,7 +169,7 @@ class TranslationService extends GetxService {
       downloadStatus.value = '${index + 1}/${codes.length}';
       try {
         if (!await models.isModelDownloaded(code) &&
-            !await models.downloadModel(code, isWifiRequired: true)) {
+            !await models.downloadModel(code, isWifiRequired: false)) {
           failed++;
         }
       } catch (_) {
