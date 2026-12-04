@@ -178,6 +178,18 @@ class TranslationService extends GetxService {
     }
     downloadStatus.value = '';
     if (failed > 0) throw StateError('$failed bahasa belum terunduh');
+    await _prefs.setBool(_offlineKey, true);
+  }
+
+  static const _offlineKey = 'offline_ready';
+
+  Future<void> downloadAllOnce() async {
+    if (!isSupported || (_prefs.getBool(_offlineKey) ?? false)) return;
+    try {
+      await downloadAll();
+    } catch (error) {
+      debugPrint('Unduhan bahasa dilanjutkan saat app dibuka lagi: $error');
+    }
   }
 
   Future<void> _prepareOffline(String code) async {

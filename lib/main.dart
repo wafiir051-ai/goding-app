@@ -26,6 +26,7 @@ Future<void> main() async {
   Get.put(ThemeService(prefs), permanent: true);
   final translation = Get.put(TranslationService(prefs), permanent: true);
   runApp(const GodingApp());
+  translation.downloadAllOnce();
   if (translation.language.value.isNotEmpty) {
     translation.select(translation.language.value).catchError((_) {});
   }
