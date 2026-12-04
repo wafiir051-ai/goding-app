@@ -160,10 +160,12 @@ class TranslationService extends GetxService {
 
   final downloadStatus = ''.obs;
 
-  Future<void> downloadAll() async {
+  static const mainLanguages = ['id', 'ms', 'ar', 'zh', 'ja', 'es', 'fr'];
+
+  Future<void> downloadAll([List<String>? only]) async {
     if (downloadStatus.isNotEmpty) return;
     final models = OnDeviceTranslatorModelManager();
-    final codes = languageNames.keys.toList();
+    final codes = only ?? languageNames.keys.toList();
     var failed = 0;
     for (final (index, code) in codes.indexed) {
       downloadStatus.value = '${index + 1}/${codes.length}';
@@ -178,7 +180,6 @@ class TranslationService extends GetxService {
     }
     downloadStatus.value = '';
     if (failed > 0) throw StateError('$failed bahasa belum terunduh');
-    await _prefs.setBool(_offlineKey, true);
   }
 
   static const _offlineKey = 'offline_ready';
@@ -186,7 +187,8 @@ class TranslationService extends GetxService {
   Future<void> downloadAllOnce() async {
     if (!isSupported || (_prefs.getBool(_offlineKey) ?? false)) return;
     try {
-      await downloadAll();
+      await downloadAll(mainLanguages);
+      await _prefs.setBool(_offlineKey, true);
     } catch (error) {
       debugPrint('Unduhan bahasa dilanjutkan saat app dibuka lagi: $error');
     }
