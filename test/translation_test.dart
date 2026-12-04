@@ -38,12 +38,12 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await apply('ja');
-    expect(find.text('ja:Coba Lagi'), findsOneWidget);
-    expect(find.text('ja:Hello'), findsOneWidget);
+    await apply('de');
+    expect(find.text('de:Coba Lagi'), findsOneWidget);
+    expect(find.text('de:Hello'), findsOneWidget);
 
     await apply('en');
-    expect(find.text('en:Coba Lagi'), findsOneWidget);
+    expect(find.text('Try Again'), findsOneWidget);
     expect(find.text('en:Hello'), findsOneWidget);
 
     await apply('');

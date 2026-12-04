@@ -122,4 +122,7 @@ const uiStrings = [
   'Framework',
   'Asli (tanpa terjemahan)',
   'Terjemahan belum bisa diunduh. Periksa internet.',
+  'Unduh semua bahasa (offline)',
+  'Semua bahasa siap dipakai offline',
+  'Sebagian bahasa belum terunduh. Periksa Wi-Fi dan ruang HP.',
 ];

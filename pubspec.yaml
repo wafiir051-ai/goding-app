@@ -2,7 +2,7 @@ name: limstore
 description: "A new Flutter project."
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.6.0+7
+version: 2.1.0+13
 
 environment:
   sdk: ^3.13.3
@@ -23,6 +23,7 @@ dependencies:
   hive_ce_flutter: ^2.6.0
   flutter_markdown_plus: ^1.0.12
   google_mlkit_translation: ^1.0.3
+  google_sign_in: ^7.2.0
 
 dev_dependencies:
   flutter_test:
@@ -39,6 +40,7 @@ flutter:
   assets:
     - assets/images/
     - assets/materi/
+    - assets/bahasa/
 
 flutter_launcher_icons:
   android: "launcher_icon"

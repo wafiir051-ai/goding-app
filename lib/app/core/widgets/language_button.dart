@@ -28,6 +28,19 @@ class LanguageButton extends StatelessWidget {
       type: MaterialType.transparency,
       child: ListView(
         children: [
+          if (TranslationService.isSupported)
+            Obx(
+              () => ListTile(
+                leading: const Icon(Icons.download_for_offline_outlined),
+                title: Text('Unduh semua bahasa (offline)'.t),
+                subtitle: Text(
+                  TranslationService.to.downloadStatus.isEmpty
+                      ? '± 2 GB'
+                      : TranslationService.to.downloadStatus.value,
+                ),
+                onTap: _downloadAll,
+              ),
+            ),
           for (final entry in {
             '': 'Asli (tanpa terjemahan)'.t,
             'id': languageNames['id']!,
@@ -42,6 +55,15 @@ class LanguageButton extends StatelessWidget {
       ),
     ),
   );
+
+  Future<void> _downloadAll() async {
+    try {
+      await TranslationService.to.downloadAll();
+      showMessage('Berhasil'.t, 'Semua bahasa siap dipakai offline'.t);
+    } catch (_) {
+      showMessage('Gagal'.t, 'Sebagian bahasa belum terunduh. Periksa Wi-Fi dan ruang HP.'.t, error: true);
+    }
+  }
 
   Future<void> _select(String code) async {
     Get.back<void>();

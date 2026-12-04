@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,7 +29,7 @@ class TranslationService extends GetxService {
   final isBusy = false.obs;
 
   final _translators = <String, OnDeviceTranslator>{};
-  final _cache = <String, String>{};
+  late final _cache = _stored();
 
   static bool get isSupported => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
@@ -35,10 +38,14 @@ class TranslationService extends GetxService {
     try {
       final ui = <String, String>{};
       if (code.isNotEmpty && code != 'id') {
-        final results = await translateAll(uiStrings, from: 'id', to: code);
-        if (listEquals(results, uiStrings)) throw StateError('terjemahan menu gagal');
+        var results = await _bundled(code);
+        if (results == null) {
+          results = await translateAll(uiStrings, from: 'id', to: code);
+          if (listEquals(results, uiStrings)) throw StateError('terjemahan menu gagal');
+        }
         ui.addAll(Map.fromIterables(uiStrings, results));
       }
+      if (isSupported && code.isNotEmpty) await _prepareOffline(code);
       _ui
         ..clear()
         ..addAll(ui);
@@ -50,11 +57,38 @@ class TranslationService extends GetxService {
     }
   }
 
+  static const bundledLanguages = {'en', 'ms', 'es', 'fr', 'ar', 'zh', 'ja'};
+
+  Future<List<String>?> _bundled(String code) async {
+    if (!bundledLanguages.contains(code)) return null;
+    final lines = (await rootBundle.loadString('assets/bahasa/$code.txt')).trimRight().split('\n');
+    return lines.length == uiStrings.length ? lines : null;
+  }
+
+  static const _cacheKey = 'translations';
+
+  Map<String, String> _stored() {
+    try {
+      return Map<String, String>.from(jsonDecode(_prefs.getString(_cacheKey) ?? '{}') as Map);
+    } catch (_) {
+      return {};
+    }
+  }
+
+  Future<void> _persist() async {
+    if (_cache.length > 3000) _cache.clear();
+    await _prefs.setString(_cacheKey, jsonEncode(_cache));
+  }
+
   Future<String> translate(String text, {String from = 'en', String? to}) async {
     final target = to ?? language.value;
     if (target.isEmpty || target == from || text.trim().isEmpty) return text;
     final key = '$from>$target:$text';
-    return _cache[key] ??= await _translate(text, from, target);
+    final cached = _cache[key];
+    if (cached != null) return cached;
+    final result = _cache[key] = await _translate(text, from, target);
+    await _persist();
+    return result;
   }
 
   Future<List<String>> translateAll(List<String> texts, {String from = 'auto', String? to}) async {
@@ -86,6 +120,7 @@ class TranslationService extends GetxService {
         }
       }
     }
+    if (batches.isNotEmpty) await _persist();
     return [for (final text in texts) _cache[key(text)] ?? text];
   }
 
@@ -122,6 +157,52 @@ class TranslationService extends GetxService {
 
   Future<String> _onDevice(String text, String from, String to) async =>
       (await _translator(from, to)).translateText(text);
+
+  final downloadStatus = ''.obs;
+
+  static const mainLanguages = ['id', 'ms', 'ar', 'zh', 'ja', 'es', 'fr'];
+
+  Future<void> downloadAll([List<String>? only]) async {
+    if (downloadStatus.isNotEmpty) return;
+    final models = OnDeviceTranslatorModelManager();
+    final codes = only ?? languageNames.keys.toList();
+    var failed = 0;
+    for (final (index, code) in codes.indexed) {
+      downloadStatus.value = '${index + 1}/${codes.length}';
+      try {
+        if (!await models.isModelDownloaded(code) &&
+            !await models.downloadModel(code, isWifiRequired: false)) {
+          failed++;
+        }
+      } catch (_) {
+        failed++;
+      }
+    }
+    downloadStatus.value = '';
+    if (failed > 0) throw StateError('$failed bahasa belum terunduh');
+  }
+
+  static const _offlineKey = 'offline_ready';
+
+  Future<void> downloadAllOnce() async {
+    if (!isSupported || (_prefs.getBool(_offlineKey) ?? false)) return;
+    try {
+      await downloadAll(mainLanguages);
+      await _prefs.setBool(_offlineKey, true);
+    } catch (error) {
+      debugPrint('Unduhan bahasa dilanjutkan saat app dibuka lagi: $error');
+    }
+  }
+
+  Future<void> _prepareOffline(String code) async {
+    try {
+      for (final from in {'id', 'en'}) {
+        if (from != code) await _translator(from, code);
+      }
+    } catch (error) {
+      debugPrint('Model offline belum terunduh: $error');
+    }
+  }
 
   Future<OnDeviceTranslator> _translator(String from, String to) async {
     final existing = _translators['$from>$to'];
