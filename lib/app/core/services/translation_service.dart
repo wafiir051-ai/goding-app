@@ -45,6 +45,7 @@ class TranslationService extends GetxService {
         }
         ui.addAll(Map.fromIterables(uiStrings, results));
       }
+      if (isSupported && code.isNotEmpty) await _prepareOffline(code);
       _ui
         ..clear()
         ..addAll(ui);
@@ -156,6 +157,16 @@ class TranslationService extends GetxService {
 
   Future<String> _onDevice(String text, String from, String to) async =>
       (await _translator(from, to)).translateText(text);
+
+  Future<void> _prepareOffline(String code) async {
+    try {
+      for (final from in {'id', 'en'}) {
+        if (from != code) await _translator(from, code);
+      }
+    } catch (error) {
+      debugPrint('Model offline belum terunduh: $error');
+    }
+  }
 
   Future<OnDeviceTranslator> _translator(String from, String to) async {
     final existing = _translators['$from>$to'];
